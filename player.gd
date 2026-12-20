@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export_group("Player Settings")
 @export var is_ai = false
+@export_enum("Easy", "Medium", "Hard", "Impossible") var ai_type := "Easy"
 @export var player_type : int
 
 @export_group("Kinematics & Motion")
@@ -14,6 +15,7 @@ extends CharacterBody2D
 @onready var coll_shape : CollisionShape2D = $Shape_collision
 
 static var active_player := 1
+var ai_error : float = 0.0
 var start_x : float
 var ai_target_pos : float = 360.0
 var up_in := "Up"
@@ -26,7 +28,12 @@ func _ready() -> void:
 	if player_type == 2:
 		up_in += "_2"
 		down_in += "_2"
-
+	if ai_type == "Medium":
+		ai_error = 160.0
+	elif ai_type == "Hard":
+		ai_error = 130.0
+	elif ai_type == "Impossible":
+		ai_error = 0.0
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Player2"):
 		active_player = 2
@@ -63,9 +70,11 @@ func ai_movementdir():
 	var disp_target = ai_target_pos - global_position.y
 	var abs_dist = abs(disp_target)
 	
-	var ball = get_tree().get_first_node_in_group("ballgrp")
-	# set target postition to the current position of the ball
-	ai_target_pos = ball.global_position.y
+	if ai_type == "Easy":
+		var ball = get_tree().get_first_node_in_group("ballgrp")
+		# set target postition to the current position of the ball
+		ai_target_pos = ball.global_position.y
+	
 	#in deadzone
 	if abs_dist <= deadzone_ai:
 		return 0

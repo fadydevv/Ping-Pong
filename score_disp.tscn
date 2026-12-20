@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbmgt6uhbxy7k"]
 
-[ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://score_disp.gd" id="1_vnyop"]
+[ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://score_disp.gd" id="1_jdxfw"]
 
 [node name="Score_disp" type="Control" unique_id=1611902300]
 layout_mode = 3
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_vnyop")
+script = ExtResource("1_jdxfw")
 
 [node name="LeftScore" type="Label" parent="." unique_id=740154741]
 layout_mode = 0
@@ -31,11 +31,40 @@ text = "11"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Center" type="Marker2D" parent="." unique_id=1097482103]
+[node name="LeftMsg" type="Label" parent="." unique_id=1496753196]
+visible = false
+layout_mode = 0
+offset_left = 110.0
+offset_top = 290.0
+offset_right = 530.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 80
+text = "You Win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightMsg" type="Label" parent="." unique_id=668139109]
+visible = false
+layout_mode = 0
+offset_left = 750.0
+offset_top = 290.0
+offset_right = 1170.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 80
+text = "You Win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Markers" type="Node2D" parent="." unique_id=159728561]
+
+[node name="CenterX" type="Marker2D" parent="Markers" unique_id=1097482103]
 position = Vector2(640, 0)
 
-[node name="Quarter" type="Marker2D" parent="." unique_id=574246913]
+[node name="QuarterX" type="Marker2D" parent="Markers" unique_id=574246913]
 position = Vector2(320, 0)
 
-[node name="ThreeQuarters" type="Marker2D" parent="." unique_id=120235623]
+[node name="ThreeQuartersX" type="Marker2D" parent="Markers" unique_id=120235623]
 position = Vector2(960, 0)
+
+[node name="CenterY" type="Marker2D" parent="Markers" unique_id=257623650]
+position = Vector2(0, 360)

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://clyamv4i4ovnj"]
 
-[ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://player.gd" id="1_3vyb7"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wt34f"]
-size = Vector2(48, 169)
+size = Vector2(50, 170)
 
 [sub_resource type="GDScript" id="GDScript_4flbx"]
 script/source = "extends Area2D
@@ -20,13 +20,12 @@ func _on_body_entered(body:Node2D) -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
-size = Vector2(48.5, 174)
+size = Vector2(50.25, 170)
 
 [node name="Player" type="CharacterBody2D" unique_id=760334166]
-script = ExtResource("1_onrkg")
+script = ExtResource("1_3vyb7")
 
 [node name="Shape" type="MeshInstance2D" parent="." unique_id=392924940]
-position = Vector2(1.2499999, 1.75)
 scale = Vector2(50, 170)
 mesh = SubResource("QuadMesh_u0ya7")
 
@@ -38,7 +37,6 @@ disabled = true
 script = SubResource("GDScript_4flbx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=159042352]
-position = Vector2(1.25, 0)
 shape = SubResource("RectangleShape2D_dtglo")
 debug_color = Color(0.66550887, 0.31889278, 0.99353975, 0.41960785)
 

@@ -1,19 +1,26 @@
 [gd_scene format=3 uid="uid://c1lwjyew7a338"]
 
-[ext_resource type="Script" uid="uid://dhc23sf3r304v" path="res://ball.gd" id="1_x8fbi"]
+[ext_resource type="Script" uid="uid://dhc23sf3r304v" path="res://ball.gd" id="1_f7cbr"]
+[ext_resource type="AudioStream" uid="uid://c5f774vkdfx0j" path="res://assets/beep1.wav" id="2_4dx81"]
+[ext_resource type="AudioStream" uid="uid://bb4o14klrj3wg" path="res://assets/beep2.wav" id="3_eew57"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
-size = Vector2(1, 0.9848484)
+size = Vector2(34, 34)
 
 [node name="Ball" type="CharacterBody2D" unique_id=805471555 groups=["ballgrp"]]
-script = ExtResource("1_x8fbi")
+script = ExtResource("1_f7cbr")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1338796331]
-scale = Vector2(33, 33)
+scale = Vector2(34, 34)
 mesh = SubResource("QuadMesh_u0ya7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254133726]
-scale = Vector2(33, 33)
 shape = SubResource("RectangleShape2D_dtglo")
+
+[node name="Beep1" type="AudioStreamPlayer2D" parent="." unique_id=358918745]
+stream = ExtResource("2_4dx81")
+
+[node name="Beep2" type="AudioStreamPlayer2D" parent="." unique_id=962491445]
+stream = ExtResource("3_eew57")

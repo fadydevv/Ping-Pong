@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dijbiu6dj3gp6"]
 
-[ext_resource type="Script" uid="uid://bs24itgrql08y" path="res://detector.gd" id="1_kiji7"]
+[ext_resource type="Script" uid="uid://bs24itgrql08y" path="res://detector.gd" id="1_edrlx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
 size = Vector2(20, 743)
 
 [node name="Detector" type="Area2D" unique_id=61375048]
-script = ExtResource("1_kiji7")
+script = ExtResource("1_edrlx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125272634]
 position = Vector2(0, 361.5)
