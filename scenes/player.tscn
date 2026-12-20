@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://clyamv4i4ovnj"]
 
-[ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://scripts/player.gd" id="1_3vyb7"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 

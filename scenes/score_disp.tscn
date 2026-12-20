@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbmgt6uhbxy7k"]
 
-[ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://score_disp.gd" id="1_jdxfw"]
+[ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://scripts/score_disp.gd" id="1_jdxfw"]
 
 [node name="Score_disp" type="Control" unique_id=1611902300]
 layout_mode = 3

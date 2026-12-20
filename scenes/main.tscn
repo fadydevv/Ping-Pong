@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dluu21bvu3u0t"]
 
-[ext_resource type="Script" uid="uid://b7oed3ex7sqt7" path="res://game.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://clyamv4i4ovnj" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://bbmgt6uhbxy7k" path="res://score_disp.tscn" id="2_7mycd"]
-[ext_resource type="PackedScene" uid="uid://c1lwjyew7a338" path="res://ball.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://dnlxtbxyfksnj" path="res://wall.tscn" id="4_lquwl"]
-[ext_resource type="PackedScene" uid="uid://dijbiu6dj3gp6" path="res://detector.tscn" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://b7oed3ex7sqt7" path="res://scripts/game.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://clyamv4i4ovnj" path="res://scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bbmgt6uhbxy7k" path="res://scenes/score_disp.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://c1lwjyew7a338" path="res://scenes/ball.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dnlxtbxyfksnj" path="res://scenes/wall.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dijbiu6dj3gp6" path="res://scenes/detector.tscn" id="5_7mycd"]
 [ext_resource type="AudioStream" uid="uid://cr26ju7vufskn" path="res://assets/explosion.wav" id="6_272bh"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
