@@ -13,6 +13,10 @@ extends CharacterBody2D
 @export var smoothingdist_ai: float = 110.0
 
 @onready var coll_shape : CollisionShape2D = $Shape_collision
+@onready var frostypic: TextureRect = $frostypic
+@onready var main_shape: MeshInstance2D = $Shape
+
+
 
 static var active_player := 1
 var ai_error : float = 0.0
@@ -34,6 +38,13 @@ func _ready() -> void:
 		ai_error = 130.0
 	elif ai_type == "Impossible":
 		ai_error = 0.0
+		
+func frost():
+	frostypic.visible = true
+	main_shape.visible = false
+	decceleration = 500
+	acceleration = 6000
+
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Player2"):
 		active_player = 2

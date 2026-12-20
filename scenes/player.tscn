@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clyamv4i4ovnj"]
 
 [ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://c1hqwsyjfs75g" path="res://assets/paddle_frost.png" id="2_g2els"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
@@ -32,6 +33,15 @@ mesh = SubResource("QuadMesh_u0ya7")
 [node name="Shape_collision" type="CollisionShape2D" parent="." unique_id=325768352]
 shape = SubResource("RectangleShape2D_wt34f")
 disabled = true
+
+[node name="frostypic" type="TextureRect" parent="." unique_id=70704410]
+visible = false
+offset_left = -25.0
+offset_top = -85.0
+offset_right = 25.0
+offset_bottom = 85.0
+texture = ExtResource("2_g2els")
+expand_mode = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1869854142]
 script = SubResource("GDScript_4flbx")

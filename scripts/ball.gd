@@ -7,6 +7,9 @@ class_name Ball
 @onready var coll_shape = $CollisionShape2D
 @onready var beep1 = $Beep1
 @onready var beep2 = $Beep2
+@onready var frostyball: TextureRect = $frostyball
+@onready var main_ball: MeshInstance2D = $main_ball
+
 
 signal bounced
 const start_speed := 500.0
@@ -27,6 +30,10 @@ func _physics_process(delta: float) -> void:
 		play_randbeep()
 		
 		
+func frost():
+	frostyball.visible = true
+	main_ball.visible = false
+
 func bounce_paddle(paddle_y, paddle_height):
 	# outputs a value between -1 and 1 where -1 is the top of the paddle
 	var newdir_y = (global_position.y - paddle_y) / (paddle_height/2)

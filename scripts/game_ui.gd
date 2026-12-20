@@ -28,3 +28,9 @@ func display_msg(score: Vector2i):
 	msg_l.visible = false
 	msg_r.visible = false
 		
+func frost():
+	for child in get_children():
+		if child is Label:
+			child.add_theme_color_override("font_color", Color.html("#b4d2ee"))
+	
+	

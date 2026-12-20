@@ -8,22 +8,48 @@ extends Node2D
 @onready var detc1 = $Enviroment/Detector1_L
 @onready var detc2 = $Enviroment/Detector2_R
 @onready var timer_start = $UI/StartDelay
-@onready var score_disp = $UI/Score_disp
+@onready var timer_end = $UI/EndDelay
+@onready var score_disp = $UI/Game_UI
 @onready var ball_path = $TheBall/BallPath
 @onready var pd1 = $Paddles/Player1
 @onready var pd2 = $Paddles/Player2
 @onready var balloutsound = $TheBall/BallOutSound
-
+@onready var bg: MeshInstance2D = $Enviroment/bg
 const game_area = Vector2(1280, 720)
 var score := Vector2i.ZERO
+var line_colour = Color.WHITE
 
 func _ready() -> void:
 	detc1.ball_out.connect(detect_ballout)
 	detc2.ball_out.connect(detect_ballout)
 	ball.bounced.connect(ball_bounced)
+	apply_gamemode(gamemode)
 	# regenerates seed for every run
 	randomize()
 	reset_game()
+
+func apply_gamemode(mode: String):
+	match mode:
+		"Classic":
+			pass
+		"Frosty":
+			pd1.frost()
+			pd2.frost()
+			ball.frost()
+			score_disp.frost()
+			bg.modulate = Color.html("#103f61")
+			line_colour = Color.html("#b4d2ee")
+		"Fire":
+			pass
+		"Friend":
+			pass
+		"Cursed":
+			pass
+
+func _draw() -> void:
+	var line_start = Vector2(game_area.x/2.0, 0)
+	var line_end = Vector2(game_area.x/2.0, game_area.y)
+	draw_dashed_line(line_start, line_end, line_colour, 8.0, 12.0, true, false)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Quit"):
@@ -57,6 +83,8 @@ func detect_ballout(detector_type):
 	
 	if score.x >= finaL_score or score.y >= finaL_score:
 		score_disp.display_msg(score)
+		timer_end.start()
+		await timer_end.timeout
 		reset_game()
 		return
 	reset_round()

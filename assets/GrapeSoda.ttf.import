@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dfv4ielis60bk"
-path="res://.godot/imported/frost.otf-58b016c92aa78f972855744eeed1eec1.fontdata"
+uid="uid://2fo434k34aw8"
+path="res://.godot/imported/GrapeSoda.ttf-0d60fb07fc5da351b12de09bb19e628d.fontdata"
 
 [deps]
 
-source_file="res://assets/frost.otf"
-dest_files=["res://.godot/imported/frost.otf-58b016c92aa78f972855744eeed1eec1.fontdata"]
+source_file="res://assets/GrapeSoda.ttf"
+dest_files=["res://.godot/imported/GrapeSoda.ttf-0d60fb07fc5da351b12de09bb19e628d.fontdata"]
 
 [params]
 
