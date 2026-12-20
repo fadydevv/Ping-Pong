@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ping Pong"
-run/main_scene="uid://dluu21bvu3u0t"
+run/main_scene="uid://c13fo4isvts7j"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [display]

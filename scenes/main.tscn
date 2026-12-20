@@ -13,7 +13,7 @@ size = Vector2(1280, 720)
 
 [node name="Game" type="Node2D" unique_id=1964446925]
 script = ExtResource("1_0xm2m")
-gamemode = "Frosty"
+gamemode = "Demo"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1636635856]
 

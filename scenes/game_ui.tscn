@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://scripts/game_ui.gd" id="1_jdxfw"]
 [ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/GrapeSoda.ttf" id="2_4q0nt"]
 [ext_resource type="FontFile" uid="uid://0lfup83pklju" path="res://assets/Pix3l.ttf" id="2_usult"]
+[ext_resource type="PackedScene" uid="uid://y4pjiin3b70a" path="res://scenes/fire.tscn" id="4_u2dgd"]
 
 [node name="game_ui" type="Control" unique_id=1611902300]
 layout_mode = 3
@@ -74,3 +75,143 @@ position = Vector2(960, 0)
 
 [node name="CenterY" type="Marker2D" parent="Markers" unique_id=257623650]
 position = Vector2(0, 360)
+
+[node name="Fire" type="Node2D" parent="." unique_id=1149700110]
+visible = false
+
+[node name="FireDown" type="Node2D" parent="Fire" unique_id=393982914]
+position = Vector2(138, 643)
+
+[node name="fire" parent="Fire/FireDown" unique_id=703508283 instance=ExtResource("4_u2dgd")]
+position = Vector2(-69.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire2" parent="Fire/FireDown" unique_id=2044262480 instance=ExtResource("4_u2dgd")]
+position = Vector2(204.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire3" parent="Fire/FireDown" unique_id=1720490240 instance=ExtResource("4_u2dgd")]
+position = Vector2(478.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire4" parent="Fire/FireDown" unique_id=579816094 instance=ExtResource("4_u2dgd")]
+position = Vector2(752.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire5" parent="Fire/FireDown" unique_id=1522213150 instance=ExtResource("4_u2dgd")]
+position = Vector2(1026.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fireflipped" parent="Fire/FireDown" unique_id=709284595 instance=ExtResource("4_u2dgd")]
+position = Vector2(67.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped2" parent="Fire/FireDown" unique_id=1991546820 instance=ExtResource("4_u2dgd")]
+position = Vector2(341.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped3" parent="Fire/FireDown" unique_id=1281930590 instance=ExtResource("4_u2dgd")]
+position = Vector2(615.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped4" parent="Fire/FireDown" unique_id=1578459569 instance=ExtResource("4_u2dgd")]
+position = Vector2(889.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped5" parent="Fire/FireDown" unique_id=1455662075 instance=ExtResource("4_u2dgd")]
+position = Vector2(1161.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="FireUp" type="Node2D" parent="Fire" unique_id=1247338325]
+position = Vector2(1230, 77)
+rotation = 3.1415927
+
+[node name="fire" parent="Fire/FireUp" unique_id=2077638126 instance=ExtResource("4_u2dgd")]
+position = Vector2(-69.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire2" parent="Fire/FireUp" unique_id=915884229 instance=ExtResource("4_u2dgd")]
+position = Vector2(204.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire3" parent="Fire/FireUp" unique_id=643859634 instance=ExtResource("4_u2dgd")]
+position = Vector2(478.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire4" parent="Fire/FireUp" unique_id=1141083911 instance=ExtResource("4_u2dgd")]
+position = Vector2(752.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fire5" parent="Fire/FireUp" unique_id=12286928 instance=ExtResource("4_u2dgd")]
+position = Vector2(1026.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+
+[node name="fireflipped" parent="Fire/FireUp" unique_id=1873291669 instance=ExtResource("4_u2dgd")]
+position = Vector2(67.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped2" parent="Fire/FireUp" unique_id=782850087 instance=ExtResource("4_u2dgd")]
+position = Vector2(341.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped3" parent="Fire/FireUp" unique_id=1509075676 instance=ExtResource("4_u2dgd")]
+position = Vector2(615.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped4" parent="Fire/FireUp" unique_id=1519713962 instance=ExtResource("4_u2dgd")]
+position = Vector2(889.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true
+
+[node name="fireflipped5" parent="Fire/FireUp" unique_id=656186074 instance=ExtResource("4_u2dgd")]
+position = Vector2(1161.5, 38.5)
+scale = Vector2(0.25, 0.25)
+frame = 4
+frame_progress = 0.80037713
+flip_h = true

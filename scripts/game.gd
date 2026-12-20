@@ -2,7 +2,7 @@ extends Node2D
 
 @export_group("Game Settings")
 @export var finaL_score = 2
-@export_enum("Classic", "Frosty", "Fire", "Friend", "Cursed") var gamemode : String
+@export_enum("Classic", "Frosty", "Fire", "Friend", "Cursed", "Demo") var gamemode : String
 
 @onready var ball = $TheBall/Ball
 @onready var detc1 = $Enviroment/Detector1_L
@@ -45,13 +45,26 @@ func apply_gamemode(mode: String):
 			pass
 		"Cursed":
 			pass
+		"Demo":
+			pd1.is_ai = true
+			pd2.is_ai = true
+			pd1.ai_type = "Easy"
+			pd2.ai_type = "Hard"
+			score_disp.visible = false
+			balloutsound.volume_db = -80
+			ball.volume = -80
+			set_process_unhandled_input(false)
 
 func _draw() -> void:
+	if gamemode == "Demo":
+		return
 	var line_start = Vector2(game_area.x/2.0, 0)
 	var line_end = Vector2(game_area.x/2.0, game_area.y)
 	draw_dashed_line(line_start, line_end, line_colour, 8.0, 12.0, true, false)
 
 func _process(_delta: float) -> void:
+	if gamemode == "Demo":
+		return
 	if Input.is_action_just_pressed("Quit"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("Reset"):

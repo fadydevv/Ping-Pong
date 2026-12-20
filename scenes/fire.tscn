@@ -215,4 +215,5 @@ animations = [{
 
 [node name="fire" type="AnimatedSprite2D" unique_id=703508283]
 sprite_frames = SubResource("SpriteFrames_u0ya7")
+autoplay = "default"
 frame_progress = 0.92288125
