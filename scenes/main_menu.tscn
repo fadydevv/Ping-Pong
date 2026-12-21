@@ -52,6 +52,7 @@ size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="Game" parent="SubViewportContainer/SubViewport" unique_id=1964446925 instance=ExtResource("2_wu84c")]
+gamemode = ""
 
 [node name="Panel" type="Panel" parent="." unique_id=1534608720]
 layout_mode = 1

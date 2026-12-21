@@ -16,22 +16,14 @@ extends CharacterBody2D
 @onready var frostypic: TextureRect = $frostypic
 @onready var main_shape: MeshInstance2D = $Shape
 
-
-
-static var active_player := 1
 var ai_error : float = 0.0
 var start_x : float
 var ai_target_pos : float = 360.0
-var up_in := "Up"
-var down_in := "Down"
 
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	start_x = position.x
-	if player_type == 2:
-		up_in += "_2"
-		down_in += "_2"
 	if ai_type == "Medium":
 		ai_error = 160.0
 	elif ai_type == "Hard":
@@ -46,16 +38,16 @@ func frost():
 	acceleration = 6000
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("Player2"):
-		active_player = 2
-	elif Input.is_action_just_pressed("Player1"):
-		active_player = 1
-		
 	var inputdir := 0.0
 	
 	if !is_ai:
-		if active_player == player_type:
-			inputdir = Input.get_axis(up_in, down_in)
+		if GameConfig.selected_mode != "Friend":
+			inputdir = Input.get_axis("Up", "Down")
+		else:
+			if player_type == 1:
+				inputdir = Input.get_axis("Up_L", "Down_L")
+			elif player_type == 2:
+				inputdir = Input.get_axis("Up_R", "Down_R")
 	else:
 		inputdir = ai_movementdir()
 	velocity.x = 0.0

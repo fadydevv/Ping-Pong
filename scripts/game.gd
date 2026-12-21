@@ -23,12 +23,28 @@ func _ready() -> void:
 	detc1.ball_out.connect(detect_ballout)
 	detc2.ball_out.connect(detect_ballout)
 	ball.bounced.connect(ball_bounced)
-	apply_gamemode(gamemode)
+	# sees if it is in the menu
+	if get_viewport() is SubViewport:
+		apply_gamemode("Demo", "")
+	else:
+		#applies game mode if it is not in the menu
+		apply_gamemode(GameConfig.selected_mode, GameConfig.selected_difficulty)
 	# regenerates seed for every run
 	randomize()
 	reset_game()
 
-func apply_gamemode(mode: String):
+func apply_gamemode(mode: String, difficulty: String):
+	#saves the gameconfig gamemode into the script to be used later
+	gamemode = mode
+	#applies the classic settings
+	if mode != "Demo":
+		pd1.is_ai = false
+		pd2.is_ai = true
+		pd2.ai_type = difficulty
+		balloutsound.volume_db = 0
+		ball.volume = -5
+		score_disp.visible = true
+		set_process_unhandled_input(true)
 	match mode:
 		"Classic":
 			pass
@@ -42,12 +58,14 @@ func apply_gamemode(mode: String):
 		"Fire":
 			pass
 		"Friend":
-			pass
+			pd1.is_ai = false
+			pd2.is_ai = false
 		"Cursed":
 			pass
 		"Demo":
 			pd1.is_ai = true
 			pd2.is_ai = true
+			# since easy and hard are technically 2 diff. ai's
 			pd1.ai_type = "Easy"
 			pd2.ai_type = "Hard"
 			score_disp.visible = false
@@ -56,6 +74,7 @@ func apply_gamemode(mode: String):
 			set_process_unhandled_input(false)
 
 func _draw() -> void:
+	#dont draw the center line if in demo
 	if gamemode == "Demo":
 		return
 	var line_start = Vector2(game_area.x/2.0, 0)
@@ -63,10 +82,11 @@ func _draw() -> void:
 	draw_dashed_line(line_start, line_end, line_colour, 8.0, 12.0, true, false)
 
 func _process(_delta: float) -> void:
+	#dont take input if demo
 	if gamemode == "Demo":
 		return
 	if Input.is_action_just_pressed("Quit"):
-		get_tree().quit()
+		get_tree().change_scene_to_file("res://scenes/game_modes.tscn")
 	if Input.is_action_just_pressed("Reset"):
 		get_tree().reload_current_scene()
 	if Input.is_action_just_pressed("Show_Line"):

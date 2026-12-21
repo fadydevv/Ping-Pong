@@ -3,6 +3,8 @@ extends Panel
 @export_enum("Classic", "Frosty", "Fire", "Friend") var mode : String
 @onready var slider: HSlider = $Contents/Slider
 @onready var difficulty_indicator: Label = $Contents/DifficultyIndicator
+@onready var game_modes: Control = $"../../.."
+
 
 signal play_info(mode: String, diff_ai: String)
 
@@ -16,12 +18,16 @@ const diff_colours := [
 var selected_diff := "Easy"
 
 func _ready() -> void:
+	#if slider moves
 	slider.value_changed.connect(slider_change)
 
 func slider_change(value:float):
+	# gets the filtered position of the slider
 	var index : int = clamp(int(round(value)), 0, 2)
 	selected_diff = difficulties[index]
+	# changes text and colour depending on diff.
 	difficulty_indicator.text = difficulties[index]
 	difficulty_indicator.add_theme_color_override("font_color", diff_colours[index])
+#once button is pressed, signal the info. to game config
 func _on_play_pressed() -> void:
 	play_info.emit(mode, selected_diff)
