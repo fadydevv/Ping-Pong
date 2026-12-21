@@ -8,18 +8,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wt34f"]
 size = Vector2(50, 170)
 
-[sub_resource type="GDScript" id="GDScript_4flbx"]
-script/source = "extends Area2D
-
-@onready var shape_cols : CollisionShape2D = $\"../Shape_collision\"
-
-func _on_body_entered(body:Node2D) -> void:
-	if body is Ball:
-		var y :float = global_position.y
-		var h : float = shape_cols.shape.size.y
-		body.bounce_paddle(y, h)
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
 size = Vector2(50.25, 170)
 
@@ -44,7 +32,6 @@ texture = ExtResource("2_g2els")
 expand_mode = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1869854142]
-script = SubResource("GDScript_4flbx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=159042352]
 shape = SubResource("RectangleShape2D_dtglo")

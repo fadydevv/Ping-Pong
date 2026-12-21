@@ -1,7 +1,7 @@
 extends Node2D
 
 @export_group("Game Settings")
-@export var finaL_score = 2
+@export var final_score = 11
 @export_enum("Classic", "Frosty", "Fire", "Friend", "Cursed", "Demo") var gamemode : String
 
 @onready var ball = $TheBall/Ball
@@ -18,11 +18,15 @@ extends Node2D
 const game_area = Vector2(1280, 720)
 var score := Vector2i.ZERO
 var line_colour = Color.WHITE
+var is_game_reset = false
 
 func _ready() -> void:
+	# connect signals to their functions
 	detc1.ball_out.connect(detect_ballout)
 	detc2.ball_out.connect(detect_ballout)
 	ball.bounced.connect(ball_bounced)
+	pd1.died.connect(player_died)
+	pd2.died.connect(player_died)
 	# sees if it is in the menu
 	if get_viewport() is SubViewport:
 		apply_gamemode("Demo", "")
@@ -53,10 +57,17 @@ func apply_gamemode(mode: String, difficulty: String):
 			pd2.frost()
 			ball.frost()
 			score_disp.frost()
-			bg.modulate = Color.html("#103f61")
-			line_colour = Color.html("#b4d2ee")
+			bg.modulate = Color("#103f61")
+			line_colour = Color("#b4d2ee")
 		"Fire":
-			pass
+			pd1.fire()
+			pd2.fire()
+			ball.fire()
+			score_disp.fire()
+			bg.modulate = Color("70101dff")
+			line_colour = Color("ff7466ff")
+			# so that the game doesnt end because of the ball getting out
+			final_score = 999999
 		"Friend":
 			pd1.is_ai = false
 			pd2.is_ai = false
@@ -93,8 +104,20 @@ func _process(_delta: float) -> void:
 		ball_path.visible = !ball_path.visible
 
 func reset_game():
+	# to tell the reset_round to reset the health
+	is_game_reset = true
+	# gets health bar whenever the game is reseted
+	pd1.healthbar = score_disp.get_node("PlayerBar")
+	pd2.healthbar = score_disp.get_node("EnemyBar")
 	score = Vector2i.ZERO
 	score_disp.reset_score()
+	# resets the player's position when they are
+	if GameConfig.selected_mode == "Fire":
+		pd1.reset_pos()
+		pd2.reset_pos()
+	# reset health #1
+	pd1.reset_health()
+	pd2.reset_health()
 	reset_round()
 
 func reset_round():
@@ -102,6 +125,11 @@ func reset_round():
 	ball.reset(reset_pos)
 	timer_start.start()
 	await timer_start.timeout
+	if is_game_reset:
+		#reset health #2
+		pd1.reset_health()
+		pd2.reset_health()
+		is_game_reset = false
 	ball.can_move = true
 	sim_ballmove()
 
@@ -113,14 +141,29 @@ func detect_ballout(detector_type):
 	balloutsound.play()
 	score_disp.set_score(score)
 	ball_path.clear_points()
+	score_check()
 	
-	if score.x >= finaL_score or score.y >= finaL_score:
+func score_check():
+	if score.x >= final_score or score.y >= final_score:
 		score_disp.display_msg(score)
 		timer_end.start()
 		await timer_end.timeout
 		reset_game()
 		return
 	reset_round()
+
+
+func player_died(player_type:int):
+	# to prevent more damage to health
+	pd1.is_dead = true
+	pd2.is_dead = true
+	ball.can_move = false
+	if player_type == 1: #ai wins
+		score.y = final_score
+	elif player_type == 2: #player wins
+		score.x = final_score
+	score_check()
+
 
 # creates a new line for the path
 func update_path(points):

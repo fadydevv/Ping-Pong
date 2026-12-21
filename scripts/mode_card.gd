@@ -20,6 +20,7 @@ var selected_diff := "Easy"
 func _ready() -> void:
 	#if slider moves
 	slider.value_changed.connect(slider_change)
+	play_info.connect(GameConfig.game_info)
 
 func slider_change(value:float):
 	# gets the filtered position of the slider

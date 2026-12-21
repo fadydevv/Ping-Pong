@@ -5,6 +5,11 @@ extends Control
 @onready var msg_l := $LeftMsg
 @onready var msg_r := $RightMsg
 @onready var timer_end := $"../EndDelay"
+@onready var fire_ani: Node2D = $Fire
+@onready var player_bar: ProgressBar = $PlayerBar
+@onready var enemy_bar: ProgressBar = $EnemyBar
+
+
 
 func set_score(score: Vector2i):
 	score_l.text = str(score.x)
@@ -31,6 +36,19 @@ func display_msg(score: Vector2i):
 func frost():
 	for child in get_children():
 		if child is Label:
-			child.add_theme_color_override("font_color", Color.html("#b4d2ee"))
+			child.add_theme_color_override("font_color", Color("#b4d2ee"))
+
+func fire():
+	fire_ani.visible = true
+	player_bar.visible = true
+	enemy_bar.visible = true
+	for child in get_children():
+		if child.name == "LeftScore" or child.name == "RightScore":
+			child.visible = false
+		if child is Label:
+			child.add_theme_color_override("font_color", Color("ff7466ff"))
+	
+
+			
 	
 	

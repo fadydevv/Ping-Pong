@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export_group("Player Settings")
 @export var is_ai = false
-@export_enum("Easy", "Medium", "Hard", "Impossible") var ai_type := "Easy"
+@export_enum("Easy", "Medium", "Hard", "Impossible") var ai_type := "Impossible"
 @export var player_type : int
 
 @export_group("Kinematics & Motion")
@@ -12,13 +12,26 @@ extends CharacterBody2D
 @export var deadzone_ai : float = 25.0
 @export var smoothingdist_ai: float = 110.0
 
+@export_group("Fire Mode")
+@export var max_health := 10
+@export var danger_time := 0.4
+@export var hotter_time := 1.0
+
 @onready var coll_shape : CollisionShape2D = $Shape_collision
 @onready var frostypic: TextureRect = $frostypic
 @onready var main_shape: MeshInstance2D = $Shape
+@onready var hitbox: Area2D = $Area2D
+
+signal died(player_type)
+var healthbar: Node
+var fire_mode := false
+var burn_wait := 0.0
+var is_dead = false
 
 var ai_error : float = 0.0
 var start_x : float
 var ai_target_pos : float = 360.0
+var health = 10
 
 
 func _ready() -> void:
@@ -36,6 +49,44 @@ func frost():
 	main_shape.visible = false
 	decceleration = 500
 	acceleration = 6000
+	
+func fire():
+	fire_mode = true
+	burn_wait = 0.0
+	
+func reset_health():
+	is_dead = false
+	health = max_health
+	burn_wait = 0.0
+	healthbar.init_health(health)
+	
+func take_damage(amount: int):
+	# prevent player from taking damage when dead
+	if not fire_mode or is_dead:
+		return
+	health = max(health - amount, 0)
+	healthbar.health = health
+	if health <= 0:
+		is_dead = true
+		died.emit(player_type)
+		
+func reset_pos():
+	global_position.y = 360
+
+func check_fire(delta:float):
+	# subracts the time of each frame
+	burn_wait -= delta
+	if burn_wait > 0.0:
+		return
+	# when the area2d of the player overlaps with the fire
+	var zones := hitbox.get_overlapping_areas()
+	# if the player is fully in the fire, the player will take 2 damage
+	if zones.any(func(a): return a.is_in_group("firedanger")):
+		take_damage(1)
+		burn_wait = danger_time
+	if zones.any(func(a): return a.is_in_group("firehotter")):
+		take_damage(1)
+		burn_wait = hotter_time
 
 func _physics_process(delta: float) -> void:
 	var inputdir := 0.0
@@ -64,9 +115,12 @@ func _physics_process(delta: float) -> void:
 	if clamp_y != position.y:
 		position.y = clamp_y
 		velocity.y = 0.0
+	check_fire(delta)
+		
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Ball:
 		body.bounce_paddle(global_position.y, coll_shape.shape.size.y)
+		take_damage(1)
 
 func ai_movementdir():
 	# -ve = down, +ve = up

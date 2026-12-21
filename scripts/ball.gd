@@ -33,6 +33,9 @@ func _physics_process(delta: float) -> void:
 func frost():
 	frostyball.visible = true
 	main_ball.visible = false
+	
+func fire():
+	pass
 
 func bounce_paddle(paddle_y, paddle_height):
 	# outputs a value between -1 and 1 where -1 is the top of the paddle
