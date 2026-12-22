@@ -16,6 +16,10 @@ extends CharacterBody2D
 @export var max_health := 10
 @export var danger_time := 0.4
 @export var hotter_time := 1.0
+@export_subgroup("AI")
+@export var safe_top := 150.0
+@export var safe_bottom := 570.0
+@export var easy_sight : float = 70.0
 
 @onready var coll_shape : CollisionShape2D = $Shape_collision
 @onready var frostypic: TextureRect = $frostypic
@@ -28,7 +32,6 @@ var fire_mode := false
 var burn_wait := 0.0
 var is_dead = false
 
-var ai_error : float = 0.0
 var start_x : float
 var ai_target_pos : float = 360.0
 var health = 10
@@ -37,13 +40,23 @@ var health = 10
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	start_x = position.x
+
+# made this as function not in _ready to prevent being run be4 difficulty is selected
+func get_aierror():
+	# fire mode has its own error since their movement should be bigger
+	if fire_mode:
+			if ai_type == "Medium":
+				return 220.0
+			elif ai_type == "Hard":
+				return 120.0
+			return 0.0
 	if ai_type == "Medium":
-		ai_error = 160.0
+		return 160.0
 	elif ai_type == "Hard":
-		ai_error = 130.0
-	elif ai_type == "Impossible":
-		ai_error = 0.0
-		
+		return 130.0
+	# if impossible, it will return zero (easy doesnt use error)
+	return 0.0
+
 func frost():
 	frostypic.visible = true
 	main_shape.visible = false
@@ -90,7 +103,6 @@ func check_fire(delta:float):
 
 func _physics_process(delta: float) -> void:
 	var inputdir := 0.0
-	
 	if !is_ai:
 		if GameConfig.selected_mode != "Friend":
 			inputdir = Input.get_axis("Up", "Down")
@@ -100,7 +112,10 @@ func _physics_process(delta: float) -> void:
 			elif player_type == 2:
 				inputdir = Input.get_axis("Up_R", "Down_R")
 	else:
-		inputdir = ai_movementdir()
+		if fire_mode:
+			inputdir = dodge_movementdir()
+		else:
+			inputdir = ai_movementdir()
 	velocity.x = 0.0
 	velocity.y += inputdir * acceleration * delta
 	velocity.y = clampf(velocity.y, -max_velocity, max_velocity)
@@ -109,9 +124,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	position.x = start_x
 	var half_height = coll_shape.shape.size.y * 0.5
-	# made this rather than position = clampf
-	# since it makes movement smoother by turning vel. to 0 directly
-	var clamp_y = clampf(position.y, 5 + half_height, 715 - half_height)
+	var top_limit : float = 5 + half_height
+	var bottom_limit : float = 715 - half_height
+	# prevents the ai from colliding with the fire on the walls
+	if is_ai and fire_mode:
+		top_limit = safe_top
+		bottom_limit = safe_bottom
+	# locks the paddle in the borders of the scene
+	var clamp_y = clampf(position.y, top_limit, bottom_limit)
 	if clamp_y != position.y:
 		position.y = clamp_y
 		velocity.y = 0.0
@@ -123,20 +143,45 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		take_damage(1)
 
 func ai_movementdir():
-	# -ve = down, +ve = up
-	var disp_target = ai_target_pos - global_position.y
-	var abs_dist = abs(disp_target)
-	
+	var ball = get_tree().get_first_node_in_group("ballgrp")
 	if ai_type == "Easy":
-		var ball = get_tree().get_first_node_in_group("ballgrp")
 		# set target postition to the current position of the ball
 		ai_target_pos = ball.global_position.y
 	
+	# -ve = down, +ve = up
+	var disp_target = ai_target_pos - global_position.y
+	var abs_dist = abs(disp_target)
 	#in deadzone
 	if abs_dist <= deadzone_ai:
-		return 0
+		return 0.0
 	#get magnitude of the push
 	#it outputs a percentage of hte distance left
 	var stregth := clampf((abs_dist - deadzone_ai)/smoothingdist_ai, 0.2, 1.0)
 	#get direction of push and return it
 	return sign(disp_target) * stregth
+
+# this function is extremely similar to the ai_movementdir()
+# this time it get away from the target
+var dodge_pos : float = 360.0
+var dodge_effort : float = 1.0
+
+func dodge_movementdir():
+	if ai_type == "Easy":
+		var ball = get_tree().get_first_node_in_group("ballgrp")
+		ai_target_pos = ball.global_position.y
+		# if it is out of sight (to make the paddle less smart)
+		if abs(ball.global_position.x - global_position.x) > easy_sight:
+			return 0.0
+	#while the dodge position is withen 150 of the ball's target
+	while abs(dodge_pos - ai_target_pos) < 150.0:
+		#outputs random position and push
+		dodge_pos = randf_range(150.0, 570.0)
+		dodge_effort = randf_range(0.6, 1.0)
+	
+	# same code as prev. function but replaced with dodge position
+	var disp_target = dodge_pos - global_position.y
+	var abs_dist = abs(disp_target)
+	if abs_dist <= deadzone_ai:
+		return 0.0
+	var strength := clampf((abs_dist - deadzone_ai) / smoothingdist_ai, 0.2, 1.0)
+	return sign(disp_target) * strength * dodge_effort

@@ -4,6 +4,8 @@ extends Node2D
 @export var final_score = 11
 @export_enum("Classic", "Frosty", "Fire", "Friend", "Cursed", "Demo") var gamemode : String
 
+
+
 @onready var ball = $TheBall/Ball
 @onready var detc1 = $Enviroment/Detector1_L
 @onready var detc2 = $Enviroment/Detector2_R
@@ -42,7 +44,7 @@ func apply_gamemode(mode: String, difficulty: String):
 	gamemode = mode
 	#applies the classic settings
 	if mode != "Demo":
-		pd1.is_ai = false
+		pd1.is_ai = true
 		pd2.is_ai = true
 		pd2.ai_type = difficulty
 		balloutsound.volume_db = 0
@@ -216,8 +218,10 @@ func sim_ballmove(seconds: float = 3.0):
 	points.append(ball_pos)
 	
 	if pd1.is_ai and pd1.ai_type != "Easy":
-		pd1.ai_target_pos = ball_pos.y + randf_range(-pd1.ai_error, pd1.ai_error)
+		var ai_error : float = pd1.get_aierror()
+		pd1.ai_target_pos = ball_pos.y + randf_range(-ai_error, ai_error)
 	if pd2.is_ai and pd2.ai_type != "Easy":
-		pd2.ai_target_pos = ball_pos.y + randf_range(-pd2.ai_error, pd2.ai_error)
+		var ai_error : float = pd2.get_aierror()
+		pd2.ai_target_pos = ball_pos.y + randf_range(-ai_error, ai_error)
 	
 	update_path(points)

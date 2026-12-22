@@ -66,7 +66,7 @@ stream = ExtResource("6_272bh")
 [node name="Player1" parent="Paddles" unique_id=760334166 instance=ExtResource("1_ig7tw")]
 position = Vector2(82, 301)
 is_ai = true
-ai_type = "Impossible"
+ai_type = "Medium"
 player_type = 1
 
 [node name="Player2" parent="Paddles" unique_id=385086592 instance=ExtResource("1_ig7tw")]

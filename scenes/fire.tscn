@@ -1,7 +1,21 @@
 [gd_scene format=3 uid="uid://dv3isw1lew4s8"]
 
 [ext_resource type="PackedScene" uid="uid://y4pjiin3b70a" path="res://scenes/fireani.tscn" id="1_52nqi"]
-[ext_resource type="Script" uid="uid://buokribrdf5ul" path="res://scripts/fire.gd" id="1_xqmqg"]
+
+[sub_resource type="GDScript" id="GDScript_52nqi"]
+script/source = "extends Node2D
+
+@onready var danger: Area2D = $Danger
+@onready var hotter: Area2D = $Hotter
+
+
+func _on_danger_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_hotter_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
 size = Vector2(1280, 20)
@@ -10,7 +24,7 @@ size = Vector2(1280, 20)
 size = Vector2(1280, 43)
 
 [node name="Fire" type="Node2D" unique_id=354031895]
-script = ExtResource("1_xqmqg")
+script = SubResource("GDScript_52nqi")
 
 [node name="FireDown" type="Node2D" parent="." unique_id=855557919]
 position = Vector2(138, 643)
@@ -172,6 +186,3 @@ debug_color = Color(0.7672625, 0.44570112, 5.7756904e-07, 0.41960785)
 position = Vector2(640, 678.5)
 shape = SubResource("RectangleShape2D_u2dgd")
 debug_color = Color(0.7672625, 0.44570112, 5.7756904e-07, 0.41960785)
-
-[connection signal="body_entered" from="Danger" to="." method="_on_danger_body_entered"]
-[connection signal="body_entered" from="Hotter" to="." method="_on_hotter_body_entered"]
