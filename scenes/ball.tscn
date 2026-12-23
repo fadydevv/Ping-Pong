@@ -4,11 +4,18 @@
 [ext_resource type="AudioStream" uid="uid://c5f774vkdfx0j" path="res://assets/beep1.wav" id="2_4dx81"]
 [ext_resource type="AudioStream" uid="uid://bb4o14klrj3wg" path="res://assets/beep2.wav" id="3_eew57"]
 [ext_resource type="Texture2D" uid="uid://bq3bu7bog44yu" path="res://assets/ball_frost.png" id="4_4dx81"]
+[ext_resource type="AudioStream" uid="uid://b37mu8xt73oyq" path="res://assets/audiomass-output.wav" id="4_fwo8l"]
+[ext_resource type="Texture2D" uid="uid://d0akwakpreuxf" path="res://assets/ksbs.png" id="5_eew57"]
+[ext_resource type="PackedScene" uid="uid://y4pjiin3b70a" path="res://scenes/fireani.tscn" id="6_jj7gd"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
 size = Vector2(34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt34f"]
+atlas = ExtResource("5_eew57")
+region = Rect2(5, 160, 120, 120)
 
 [node name="Ball" type="CharacterBody2D" unique_id=805471555 groups=["ballgrp"]]
 script = ExtResource("1_f7cbr")
@@ -26,11 +33,40 @@ stream = ExtResource("2_4dx81")
 [node name="Beep2" type="AudioStreamPlayer2D" parent="." unique_id=962491445]
 stream = ExtResource("3_eew57")
 
-[node name="frostyball" type="TextureRect" parent="." unique_id=473244183]
-visible = false
+[node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=1322326924]
+stream = ExtResource("4_fwo8l")
+
+[node name="Themes" type="Control" parent="." unique_id=1800098893]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -17.0
 offset_top = -17.0
 offset_right = 17.0
 offset_bottom = 17.0
+
+[node name="frostyball" type="TextureRect" parent="Themes" unique_id=473244183]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("4_4dx81")
 expand_mode = 1
+
+[node name="fireball" type="TextureRect" parent="Themes" unique_id=1230010572]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_wt34f")
+expand_mode = 1
+
+[node name="fire" parent="Themes" unique_id=703508283 instance=ExtResource("6_jj7gd")]
+visible = false
+position = Vector2(17.374998, 17.5)
+scale = Vector2(0.07162409, 0.10714286)

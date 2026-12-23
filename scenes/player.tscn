@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://clyamv4i4ovnj"]
 
 [ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="AudioStream" uid="uid://kjfafyyknmux" path="res://assets/playerhurt.wav" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://c1hqwsyjfs75g" path="res://assets/paddle_frost.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://d16oycgf13awn" path="res://assets/paddle_fire.png" id="3_qhqgy"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
@@ -22,13 +24,37 @@ mesh = SubResource("QuadMesh_u0ya7")
 shape = SubResource("RectangleShape2D_wt34f")
 disabled = true
 
-[node name="frostypic" type="TextureRect" parent="." unique_id=70704410]
-visible = false
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=899877992]
+stream = ExtResource("2_dqkch")
+
+[node name="Themes" type="Control" parent="." unique_id=15134770]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -25.0
 offset_top = -85.0
 offset_right = 25.0
 offset_bottom = 85.0
+
+[node name="frostypic" type="TextureRect" parent="Themes" unique_id=70704410]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_g2els")
+expand_mode = 1
+
+[node name="firepic" type="TextureRect" parent="Themes" unique_id=114234581]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_qhqgy")
 expand_mode = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1869854142]

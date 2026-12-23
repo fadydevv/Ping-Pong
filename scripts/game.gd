@@ -3,8 +3,22 @@ extends Node2D
 @export_group("Game Settings")
 @export var final_score = 11
 @export_enum("Classic", "Frosty", "Fire", "Friend", "Cursed", "Demo") var gamemode : String
+#these variables are for debugging (letting different ai's play each other)
+@export var player_1_ai : bool = false
+@export var player_2_ai : bool = true
 
+@export_group("MultiBall")
+@export var max_balls := 5
+@export var sec_per_ball := 10.0 # time before adding another ball
+@export var launch_warn := 0.8
+@export var spawn_gap := 0.4 # time between each new spawn
+@export var speed_ramp := 20.0
+@export var max_ball_speed := 3000.0
 
+var multiball := false
+var multiball_running := false
+var elapsedt := 0.0
+var ball_scene = preload("res://scenes/ball.tscn")
 
 @onready var ball = $TheBall/Ball
 @onready var detc1 = $Enviroment/Detector1_L
@@ -26,7 +40,7 @@ func _ready() -> void:
 	# connect signals to their functions
 	detc1.ball_out.connect(detect_ballout)
 	detc2.ball_out.connect(detect_ballout)
-	ball.bounced.connect(ball_bounced)
+	ball.bounced.connect(sim_ballmove)
 	pd1.died.connect(player_died)
 	pd2.died.connect(player_died)
 	# sees if it is in the menu
@@ -44,8 +58,8 @@ func apply_gamemode(mode: String, difficulty: String):
 	gamemode = mode
 	#applies the classic settings
 	if mode != "Demo":
-		pd1.is_ai = true
-		pd2.is_ai = true
+		pd1.is_ai = player_1_ai
+		pd2.is_ai = player_2_ai
 		pd2.ai_type = difficulty
 		balloutsound.volume_db = 0
 		ball.volume = -5
@@ -62,9 +76,9 @@ func apply_gamemode(mode: String, difficulty: String):
 			bg.modulate = Color("#103f61")
 			line_colour = Color("#b4d2ee")
 		"Fire":
+			multiball = true
 			pd1.fire()
 			pd2.fire()
-			ball.fire()
 			score_disp.fire()
 			bg.modulate = Color("70101dff")
 			line_colour = Color("ff7466ff")
@@ -114,39 +128,47 @@ func reset_game():
 	score = Vector2i.ZERO
 	score_disp.reset_score()
 	# resets the player's position when they are
-	if GameConfig.selected_mode == "Fire":
+	if multiball:
 		pd1.reset_pos()
 		pd2.reset_pos()
+		start_multiball()
 	# reset health #1
 	pd1.reset_health()
 	pd2.reset_health()
 	reset_round()
 
 func reset_round():
-	var reset_pos = game_area / 2
-	ball.reset(reset_pos)
-	timer_start.start()
-	await timer_start.timeout
-	if is_game_reset:
+	if is_game_reset and multiball:
 		#reset health #2
 		pd1.reset_health()
 		pd2.reset_health()
 		is_game_reset = false
+		return
+	var reset_pos = game_area / 2
+	ball.reset(reset_pos)
+	timer_start.start()
+	await timer_start.timeout
 	ball.can_move = true
-	sim_ballmove()
+	sim_ballmove(ball)
 
 func detect_ballout(detector_type):
 	if detector_type == 1: #right scored
 		score.y += 1
 	elif detector_type == 2: #left scored
 		score.x += 1
-	balloutsound.play()
+	if gamemode != "Fire":
+		balloutsound.play()
 	score_disp.set_score(score)
 	ball_path.clear_points()
-	score_check()
+	if multiball == false:
+		score_check()
+	elif get_balls().is_empty() and multiball_running:
+		spawn_ball()
 	
 func score_check():
 	if score.x >= final_score or score.y >= final_score:
+		if multiball:
+			stop_multiball()
 		score_disp.display_msg(score)
 		timer_end.start()
 		await timer_end.timeout
@@ -159,7 +181,6 @@ func player_died(player_type:int):
 	# to prevent more damage to health
 	pd1.is_dead = true
 	pd2.is_dead = true
-	ball.can_move = false
 	if player_type == 1: #ai wins
 		score.y = final_score
 	elif player_type == 2: #player wins
@@ -168,22 +189,18 @@ func player_died(player_type:int):
 
 
 # creates a new line for the path
-func update_path(points):
+func update_path(b, points):
 	ball_path.clear_points()
-	ball_path.global_position = ball.global_position
+	ball_path.global_position = b.global_position
 	for point in points:
 		var local_point = ball_path.to_local(point)
 		ball_path.add_point(local_point)
 
-#connects to simulation if the ball bounced
-func ball_bounced():
-	sim_ballmove()
-
 #simulates ball movement 3 sec ahead
-func sim_ballmove(seconds: float = 3.0):
-	var ball_pos = ball.global_position
-	var movedir_ball = ball.movedir
-	var ball_size = ball.get_size()
+func sim_ballmove(b, seconds: float = 3.0):
+	var ball_pos = b.global_position
+	var movedir_ball = b.movedir
+	var ball_size = b.get_size()
 	
 	#identify the limits of the simulation
 	var top_lim = ball_size.y / 2
@@ -198,7 +215,7 @@ func sim_ballmove(seconds: float = 3.0):
 	
 	for i in range(0,60 * seconds): #60 is the fps
 		# simulate the ball movement after every frame
-		ball_pos += movedir_ball * ball.speed * dt
+		ball_pos += movedir_ball * b.speed * dt
 		# this if statement cancels the sim. when out of bounds
 		# but takes into account if the ball is moving back towards the game area
 		# if out of bounds
@@ -219,9 +236,95 @@ func sim_ballmove(seconds: float = 3.0):
 	
 	if pd1.is_ai and pd1.ai_type != "Easy":
 		var ai_error : float = pd1.get_aierror()
-		pd1.ai_target_pos = ball_pos.y + randf_range(-ai_error, ai_error)
+		if multiball:
+			# stores the prediction for the ball's final position in the ball
+			#i stored it in the ball to make each ball unique in its prediction
+			b.ai_guess[1] = ball_pos.y + randf_range(-ai_error, ai_error)
+		else:
+			pd1.ai_target_pos = ball_pos.y + randf_range(-ai_error, ai_error)
 	if pd2.is_ai and pd2.ai_type != "Easy":
 		var ai_error : float = pd2.get_aierror()
-		pd2.ai_target_pos = ball_pos.y + randf_range(-ai_error, ai_error)
+		if multiball:
+			b.ai_guess[2] = ball_pos.y + randf_range(-ai_error, ai_error)
+		else:
+			pd2.ai_target_pos = ball_pos.y + randf_range(-ai_error, ai_error)
 	
-	update_path(points)
+	update_path(b, points)
+	
+func get_balls():
+	return $TheBall.get_children().filter(
+		func(n): return n is Ball and not n.is_queued_for_deletion())
+		
+func start_multiball():
+	stop_multiball()
+	timer_start.start()
+	await timer_start.timeout
+	pd1.reset_health()
+	pd2.reset_health()
+	is_game_reset = false
+	elapsedt = 0.0
+	multiball_running = true
+	
+func stop_multiball():
+	multiball_running = false
+	for b in get_balls():
+		b.queue_free()
+	ball_path.clear_points()
+
+func current_speed():
+	return minf(ball.start_speed + elapsedt * speed_ramp, max_ball_speed)
+	
+func _physics_process(delta: float) -> void:
+	if not multiball_running:
+		return
+	var balls_alive := 0
+	#counts the number of balls in the game area every frame
+	for b in get_balls():
+		var p: Vector2 = b.position
+		# if the balls are far away from the game area
+		if p.x < -60 or p.x > game_area.x + 60 or p.y < -100 or p.y > game_area.y + 100:
+			b.queue_free()
+		else:
+			balls_alive += 1
+	elapsedt += delta
+	# sees the balls that are needed in this current frame
+	# the +1 makes sure the number of balls start at 1
+	var balls_wanted := mini(max_balls, 1 + int(elapsedt / sec_per_ball))
+	# this repeats every frame until the balls in the area = balls needed
+	if balls_alive < balls_wanted and spawn_gap <= 0:
+		spawn_ball()
+	spawn_gap -= delta
+
+# this function is in the game.gd and not ball.gd
+# since it depends on SO MANY variables in game.gd
+func spawn_ball():
+	# creates the ball
+	var b : Ball = ball_scene.instantiate()
+	var from_top := randi() % 2
+	var y := 45.0 if from_top else game_area.y - 45.0
+	var x := randf_range(game_area.x/2 - 400.0, game_area.x/2 + 400.0)
+	b.position = Vector2(x,y)
+	
+	# pick random direction (just like in ball.gd)
+	var dir_x: float = [-1, 1].pick_random()
+	var dir_y: float = randf_range(0.3, 1.0) * (1.0 if from_top else -1.0)
+	var dir : Vector2 = Vector2(dir_x, dir_y).normalized()
+	# puts the spawned ball in the group
+	if not b.is_in_group("ballgrp"):
+		b.add_to_group("ballgrp")
+	# adds the ball to the main parent node
+	$TheBall.add_child(b)
+	# removes collisions between balls 
+	# (predicting their collisions for the ai will be hell so its better to remove it entirely)
+	for other in get_balls():
+		if other != b:
+			# remove collisions between the ball and other balls
+			b.add_collision_exception_with(other)
+			# remove collisions between other balls and the ball
+			other.add_collision_exception_with(b)
+	# applies fire texture
+	b.fire()
+	b.bounced.connect(sim_ballmove)
+	# launches the ball
+	b.launch(dir, launch_warn)
+	sim_ballmove(b)

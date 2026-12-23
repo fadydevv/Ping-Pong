@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
 @export_group("Player Settings")
-@export var is_ai = false
 @export_enum("Easy", "Medium", "Hard", "Impossible") var ai_type := "Impossible"
 @export var player_type : int
+# controlled by game.gd
+var is_ai = false
 
 @export_group("Kinematics & Motion")
 @export var max_velocity : float = 700.0
@@ -19,17 +20,20 @@ extends CharacterBody2D
 @export_subgroup("AI")
 @export var safe_top := 150.0
 @export var safe_bottom := 570.0
-@export var easy_sight : float = 70.0
+@export var easy_sight : float = 150.0
+@export var look_ahead := 1.2 # from medium and up
 
 @onready var coll_shape : CollisionShape2D = $Shape_collision
-@onready var frostypic: TextureRect = $frostypic
+@onready var frostypic: TextureRect = $Themes/frostypic
+@onready var firepic: TextureRect = $Themes/firepic
 @onready var main_shape: MeshInstance2D = $Shape
 @onready var hitbox: Area2D = $Area2D
+@onready var hurt_sound: AudioStreamPlayer2D = $HurtSound
 
 signal died(player_type)
 var healthbar: Node
 var fire_mode := false
-var burn_wait := 0.0
+var burn_wait := 0.0 # stores the time interval between every burn (either in danger or hotter)
 var is_dead = false
 
 var start_x : float
@@ -64,6 +68,8 @@ func frost():
 	acceleration = 6000
 	
 func fire():
+	firepic.visible = true
+	main_shape.visible = false
 	fire_mode = true
 	burn_wait = 0.0
 	
@@ -79,6 +85,7 @@ func take_damage(amount: int):
 		return
 	health = max(health - amount, 0)
 	healthbar.health = health
+	hurt_sound.play()
 	if health <= 0:
 		is_dead = true
 		died.emit(player_type)
@@ -166,18 +173,16 @@ var dodge_pos : float = 360.0
 var dodge_effort : float = 1.0
 
 func dodge_movementdir():
-	if ai_type == "Easy":
-		var ball = get_tree().get_first_node_in_group("ballgrp")
-		ai_target_pos = ball.global_position.y
-		# if it is out of sight (to make the paddle less smart)
-		if abs(ball.global_position.x - global_position.x) > easy_sight:
-			return 0.0
-	#while the dodge position is withen 150 of the ball's target
-	while abs(dodge_pos - ai_target_pos) < 150.0:
-		#outputs random position and push
-		dodge_pos = randf_range(150.0, 570.0)
-		dodge_effort = randf_range(0.6, 1.0)
+	# outputs the heights where the balls will pass through (predicted heights)
+	var danger : Array = get_danger_heights()
+	# no ball so doesnt move
+	if ai_type == "Easy" and danger.is_empty():
+		return 0.0
+	# if there is danger and the paddle is not safe
+	if not danger.is_empty() and not is_safe(dodge_pos, danger):
+		pick_dodge_pos(danger)
 	
+	# after dodge position and effort are decided, we make the paddle move
 	# same code as prev. function but replaced with dodge position
 	var disp_target = dodge_pos - global_position.y
 	var abs_dist = abs(disp_target)
@@ -185,3 +190,51 @@ func dodge_movementdir():
 		return 0.0
 	var strength := clampf((abs_dist - deadzone_ai) / smoothingdist_ai, 0.2, 1.0)
 	return sign(disp_target) * strength * dodge_effort
+	
+func get_danger_heights():
+	var coming := []
+	# looks at all the balls in the group
+	for ball in get_tree().get_nodes_in_group("ballgrp"):
+		# except the ones that will be deleted
+		if ball.is_queued_for_deletion():
+			continue
+		# x distance between paddle and the ball
+		var distance : float = global_position.x - ball.global_position.x
+		# how much is left until it reaches the paddle (time = distance/speed)
+		var seconds : float = distance / (ball.movedir.x * ball.speed)
+		# the ball passed the paddle
+		if seconds < -0.01:
+			continue
+		# take the ball's delay into account
+		seconds += ball.launch_wait
+		# if the distance is in the range of the easy ai's sight
+		if ai_type == "Easy":
+			if abs(distance) <= easy_sight:
+				coming.append([seconds, ball.global_position.y])
+		# if the time before the collision is near
+		elif seconds <= look_ahead:
+			# adds the time left and the ai guess for the ball in the array
+			coming.append([seconds, ball.ai_guess[player_type]])
+	# sorts the predictions by the ball that will collide soonest
+	coming.sort_custom(func(a,b): return a[0] < b[0])
+	# returns the sequence of heights the paddle has to move through
+	return coming.map(func(item): return item[1])
+
+func is_safe(spot: float, danger: Array) -> bool:
+	# it sees if the suggested spot is far away from the height where the ball will pass through
+	# then it loop through all of the height values in the "danger" array
+	# if spot chosn is far from any of the height of the balls it will output true
+	return danger.all(func(height): return abs(spot - height) >= 150.0)
+
+func pick_dodge_pos(danger:Array):
+	# tries 30 attempts to randomly pick a spot and see if it is safe
+	for attempt in 30:
+		var spot := randf_range(150.0, 570.0)
+		if is_safe(spot, danger):
+			dodge_pos = spot
+			dodge_effort = randf_range(0.6, 1.0)
+			return
+	# if all of the attempts failed, it picks a random spot away from the most urgent ball height
+	while abs(dodge_pos - danger[0]) < 150.0:
+		dodge_pos = randf_range(150.0, 570.0)
+		dodge_effort = randf_range(0.6, 1.0)
