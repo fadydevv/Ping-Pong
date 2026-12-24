@@ -925,6 +925,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_pc63k")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t3tje")
 text = "Play!"
 
+[connection signal="pressed" from="SecretGamemode/Button" to="ScrollContainer/HBoxContainer/Classic" method="_on_button_pressed"]
 [connection signal="pressed" from="ScrollContainer/HBoxContainer/Classic/Contents/Play" to="ScrollContainer/HBoxContainer/Classic" method="_on_play_pressed"]
 [connection signal="pressed" from="ScrollContainer/HBoxContainer/Frosty/Contents/Play" to="ScrollContainer/HBoxContainer/Frosty" method="_on_play_pressed"]
 [connection signal="pressed" from="ScrollContainer/HBoxContainer/Fire/Contents/Play" to="ScrollContainer/HBoxContainer/Fire" method="_on_play_pressed"]

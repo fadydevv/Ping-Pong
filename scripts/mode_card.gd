@@ -32,3 +32,8 @@ func slider_change(value:float):
 #once button is pressed, signal the info. to game config
 func _on_play_pressed() -> void:
 	play_info.emit(mode, selected_diff)
+
+# unrelated to this script
+# this is for the secret gamemode
+func _on_button_pressed() -> void:
+	play_info.emit("Cursed", "Impossible")

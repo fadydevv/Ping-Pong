@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://c1lwjyew7a338"]
 
 [ext_resource type="Script" uid="uid://dhc23sf3r304v" path="res://scripts/ball.gd" id="1_f7cbr"]
-[ext_resource type="AudioStream" uid="uid://c5f774vkdfx0j" path="res://assets/beep1.wav" id="2_4dx81"]
-[ext_resource type="AudioStream" uid="uid://bb4o14klrj3wg" path="res://assets/beep2.wav" id="3_eew57"]
 [ext_resource type="Texture2D" uid="uid://bq3bu7bog44yu" path="res://assets/ball_frost.png" id="4_4dx81"]
-[ext_resource type="AudioStream" uid="uid://b37mu8xt73oyq" path="res://assets/audiomass-output.wav" id="4_fwo8l"]
+[ext_resource type="AudioStream" uid="uid://c5f774vkdfx0j" path="res://assets/Sounds/beep1.wav" id="5_e8gir"]
 [ext_resource type="Texture2D" uid="uid://d0akwakpreuxf" path="res://assets/ksbs.png" id="5_eew57"]
+[ext_resource type="AudioStream" uid="uid://bb4o14klrj3wg" path="res://assets/Sounds/beep2.wav" id="6_4m2kh"]
 [ext_resource type="PackedScene" uid="uid://y4pjiin3b70a" path="res://scenes/fireani.tscn" id="6_jj7gd"]
+[ext_resource type="AudioStream" uid="uid://b37mu8xt73oyq" path="res://assets/Sounds/firecollision.wav" id="7_8pdq7"]
+[ext_resource type="AudioStream" uid="uid://b7v50o5gmeioj" path="res://assets/Sounds/Ice_break2.ogg" id="8_e8gir"]
+[ext_resource type="AudioStream" uid="uid://bpkxgk6kvp2ek" path="res://assets/Sounds/Ice_break3.ogg" id="9_4m2kh"]
+[ext_resource type="AudioStream" uid="uid://dypb1ryfkf48a" path="res://assets/Sounds/Ice_break5.ogg" id="10_8pdq7"]
+[ext_resource type="AudioStream" uid="uid://b35n7ptofnjkh" path="res://assets/Sounds/Ice_break6.ogg" id="11_lxrxu"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
@@ -26,15 +30,6 @@ mesh = SubResource("QuadMesh_u0ya7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254133726]
 shape = SubResource("RectangleShape2D_dtglo")
-
-[node name="Beep1" type="AudioStreamPlayer2D" parent="." unique_id=358918745]
-stream = ExtResource("2_4dx81")
-
-[node name="Beep2" type="AudioStreamPlayer2D" parent="." unique_id=962491445]
-stream = ExtResource("3_eew57")
-
-[node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=1322326924]
-stream = ExtResource("4_fwo8l")
 
 [node name="Themes" type="Control" parent="." unique_id=1800098893]
 layout_mode = 3
@@ -70,3 +65,26 @@ expand_mode = 1
 visible = false
 position = Vector2(17.374998, 17.5)
 scale = Vector2(0.07162409, 0.10714286)
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1612146398]
+
+[node name="Beep1" type="AudioStreamPlayer2D" parent="Sounds" unique_id=358918745]
+stream = ExtResource("5_e8gir")
+
+[node name="Beep2" type="AudioStreamPlayer2D" parent="Sounds" unique_id=962491445]
+stream = ExtResource("6_4m2kh")
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1322326924]
+stream = ExtResource("7_8pdq7")
+
+[node name="IceBreak2" type="AudioStreamPlayer2D" parent="Sounds" unique_id=24910958]
+stream = ExtResource("8_e8gir")
+
+[node name="IceBreak3" type="AudioStreamPlayer2D" parent="Sounds" unique_id=968582406]
+stream = ExtResource("9_4m2kh")
+
+[node name="IceBreak5" type="AudioStreamPlayer2D" parent="Sounds" unique_id=487632197]
+stream = ExtResource("10_8pdq7")
+
+[node name="IceBreak6" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1381288475]
+stream = ExtResource("11_lxrxu")

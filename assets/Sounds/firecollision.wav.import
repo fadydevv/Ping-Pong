@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b37mu8xt73oyq"
-path="res://.godot/imported/audiomass-output.wav-c9866b91fbb348f127f5413f988f91f0.sample"
+path="res://.godot/imported/firecollision.wav-db699faff0583310269408a62dfd7dce.sample"
 
 [deps]
 
-source_file="res://assets/audiomass-output.wav"
-dest_files=["res://.godot/imported/audiomass-output.wav-c9866b91fbb348f127f5413f988f91f0.sample"]
+source_file="res://assets/Sounds/firecollision.wav"
+dest_files=["res://.godot/imported/firecollision.wav-db699faff0583310269408a62dfd7dce.sample"]
 
 [params]
 

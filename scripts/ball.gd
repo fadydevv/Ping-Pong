@@ -5,13 +5,17 @@ class_name Ball
 @export var pitch_range = Vector2(0.8, 1.4)
 @export var volume = -5
 @onready var coll_shape = $CollisionShape2D
-@onready var beep1 = $Beep1
-@onready var beep2 = $Beep2
 @onready var frostyball: TextureRect = $Themes/frostyball
 @onready var fireball: TextureRect = $Themes/fireball
 @onready var main_ball: MeshInstance2D = $main_ball
 @onready var fire_ani: AnimatedSprite2D = $Themes/fire
-@onready var fire_sound: AudioStreamPlayer2D = $FireSound
+@onready var beep1: AudioStreamPlayer2D = $Sounds/Beep1
+@onready var beep2: AudioStreamPlayer2D = $Sounds/Beep2
+@onready var fire_sound: AudioStreamPlayer2D = $Sounds/FireSound
+@onready var ice_break_2: AudioStreamPlayer2D = $Sounds/IceBreak2
+@onready var ice_break_3: AudioStreamPlayer2D = $Sounds/IceBreak3
+@onready var ice_break_5: AudioStreamPlayer2D = $Sounds/IceBreak5
+@onready var ice_break_6: AudioStreamPlayer2D = $Sounds/IceBreak6
 
 signal bounced
 const start_speed := 500.0
@@ -87,6 +91,8 @@ func play_randbeep():
 	if GameConfig.selected_mode == "Fire":
 		beep = fire_sound
 		beep.volume_db = -25
+	elif GameConfig.selected_mode == "Frosty":
+		beep = [ice_break_2, ice_break_3, ice_break_5, ice_break_6].pick_random()
 	else:
 		beep = [beep1, beep2].pick_random()
 		beep.volume_db = volume

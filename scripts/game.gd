@@ -30,6 +30,7 @@ var ball_scene = preload("res://scenes/ball.tscn")
 @onready var pd1 = $Paddles/Player1
 @onready var pd2 = $Paddles/Player2
 @onready var balloutsound = $TheBall/BallOutSound
+@onready var icecrushed: AudioStreamPlayer2D = $TheBall/Icecrushed
 @onready var bg: MeshInstance2D = $Enviroment/bg
 const game_area = Vector2(1280, 720)
 var score := Vector2i.ZERO
@@ -157,7 +158,10 @@ func detect_ballout(detector_type):
 	elif detector_type == 2: #left scored
 		score.x += 1
 	if gamemode != "Fire":
-		balloutsound.play()
+		if gamemode == "Frosty":
+			icecrushed.play()
+		else:
+			balloutsound.play()
 	score_disp.set_score(score)
 	ball_path.clear_points()
 	if multiball == false:

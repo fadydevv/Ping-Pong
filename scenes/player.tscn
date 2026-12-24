@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clyamv4i4ovnj"]
 
 [ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="AudioStream" uid="uid://kjfafyyknmux" path="res://assets/playerhurt.wav" id="2_dqkch"]
+[ext_resource type="AudioStream" uid="uid://kjfafyyknmux" path="res://assets/Sounds/playerhurt.wav" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://c1hqwsyjfs75g" path="res://assets/paddle_frost.png" id="2_g2els"]
 [ext_resource type="Texture2D" uid="uid://d16oycgf13awn" path="res://assets/paddle_fire.png" id="3_qhqgy"]
 

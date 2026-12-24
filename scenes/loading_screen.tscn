@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dc274dkyb4mo2"]
+
+[ext_resource type="Script" uid="uid://ddame2vwph7kg" path="res://scripts/loading_screen.gd" id="1_hprjd"]
+[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/GrapeSoda.ttf" id="2_ku3bi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
+
+[node name="loading_screen" type="Control" unique_id=756744955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hprjd")
+
+[node name="bg" type="MeshInstance2D" parent="." unique_id=1437861555]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(640, 360)
+scale = Vector2(1280, 720)
+mesh = SubResource("QuadMesh_u0ya7")
+
+[node name="loading" type="Label" parent="." unique_id=1063640645]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ku3bi")
+theme_override_font_sizes/font_size = 150
+text = "Loading..."
+horizontal_alignment = 1
+vertical_alignment = 1

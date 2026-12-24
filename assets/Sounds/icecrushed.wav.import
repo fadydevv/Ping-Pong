@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bb4o14klrj3wg"
-path="res://.godot/imported/beep2.wav-b5e7fc9fc53fa40895d1d94a43289154.sample"
+uid="uid://b1olnegcwupik"
+path="res://.godot/imported/icecrushed.wav-57ae1d480029aea678ebb41ceccb5f29.sample"
 
 [deps]
 
-source_file="res://assets/beep2.wav"
-dest_files=["res://.godot/imported/beep2.wav-b5e7fc9fc53fa40895d1d94a43289154.sample"]
+source_file="res://assets/Sounds/icecrushed.wav"
+dest_files=["res://.godot/imported/icecrushed.wav-57ae1d480029aea678ebb41ceccb5f29.sample"]
 
 [params]
 

@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://c1lwjyew7a338" path="res://scenes/ball.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dnlxtbxyfksnj" path="res://scenes/wall.tscn" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dijbiu6dj3gp6" path="res://scenes/detector.tscn" id="5_7mycd"]
-[ext_resource type="AudioStream" uid="uid://cr26ju7vufskn" path="res://assets/explosion.wav" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://cr26ju7vufskn" path="res://assets/Sounds/explosion.wav" id="6_tipki"]
+[ext_resource type="AudioStream" uid="uid://b1olnegcwupik" path="res://assets/Sounds/icecrushed.wav" id="7_tipki"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 size = Vector2(1280, 720)
@@ -59,7 +60,10 @@ width = 4.0
 default_color = Color(1, 0, 0, 1)
 
 [node name="BallOutSound" type="AudioStreamPlayer2D" parent="TheBall" unique_id=1280970047]
-stream = ExtResource("6_272bh")
+stream = ExtResource("6_tipki")
+
+[node name="Icecrushed" type="AudioStreamPlayer2D" parent="TheBall" unique_id=934923887]
+stream = ExtResource("7_tipki")
 
 [node name="Paddles" type="Node2D" parent="." unique_id=287844828]
 

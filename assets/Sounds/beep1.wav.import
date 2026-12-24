@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cr26ju7vufskn"
-path="res://.godot/imported/explosion.wav-de00f2d0ef23a85998326fdf0ffd33ab.sample"
+uid="uid://c5f774vkdfx0j"
+path="res://.godot/imported/beep1.wav-3ee7c5775c427d403f1c16301a145a8f.sample"
 
 [deps]
 
-source_file="res://assets/explosion.wav"
-dest_files=["res://.godot/imported/explosion.wav-de00f2d0ef23a85998326fdf0ffd33ab.sample"]
+source_file="res://assets/Sounds/beep1.wav"
+dest_files=["res://.godot/imported/beep1.wav-3ee7c5775c427d403f1c16301a145a8f.sample"]
 
 [params]
 
