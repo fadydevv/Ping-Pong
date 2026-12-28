@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc274dkyb4mo2"]
 
 [ext_resource type="Script" uid="uid://ddame2vwph7kg" path="res://scripts/loading_screen.gd" id="1_hprjd"]
-[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/GrapeSoda.ttf" id="2_ku3bi"]
+[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/Fonts/GrapeSoda.ttf" id="2_ku3bi"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 

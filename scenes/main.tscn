@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c1lwjyew7a338" path="res://scenes/ball.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dnlxtbxyfksnj" path="res://scenes/wall.tscn" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dijbiu6dj3gp6" path="res://scenes/detector.tscn" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://dv8x58e6w4dt1" path="res://assets/UI/bg_cursed.png" id="5_85g3d"]
 [ext_resource type="AudioStream" uid="uid://cr26ju7vufskn" path="res://assets/Sounds/explosion.wav" id="6_tipki"]
 [ext_resource type="AudioStream" uid="uid://b1olnegcwupik" path="res://assets/Sounds/icecrushed.wav" id="7_tipki"]
 
@@ -48,6 +49,20 @@ detector_type = 2
 modulate = Color(0, 0, 0, 1)
 position = Vector2(640, 360)
 mesh = SubResource("QuadMesh_u0ya7")
+
+[node name="cursedbg" type="TextureRect" parent="Enviroment" unique_id=955074759]
+visible = false
+modulate = Color(0.2673042, 0.26730424, 0.2673042, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_85g3d")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="TheBall" type="Node2D" parent="." unique_id=3674982]
 

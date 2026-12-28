@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bh4d56vd47sgt"]
+
+[ext_resource type="Texture2D" uid="uid://1gdhuh15c6w0" path="res://assets/Sprites/jump animation/frame_000.png" id="1_ndpsp"]
+[ext_resource type="Script" uid="uid://bithmxdobb5xj" path="res://scripts/jump.gd" id="1_r2l2s"]
+[ext_resource type="Texture2D" uid="uid://by7sd3ec7wrur" path="res://assets/Sprites/jump animation/frame_001.png" id="2_r2l2s"]
+[ext_resource type="Texture2D" uid="uid://b5wrf75drsq5f" path="res://assets/Sprites/jump animation/frame_002.png" id="3_sw10g"]
+[ext_resource type="Texture2D" uid="uid://c7iobmwgtec50" path="res://assets/Sprites/jump animation/frame_003.png" id="4_k0lcp"]
+[ext_resource type="Texture2D" uid="uid://nx4kaotgjgt" path="res://assets/Sprites/jump animation/frame_004.png" id="5_6sta1"]
+[ext_resource type="Texture2D" uid="uid://duiojvb8hxlx1" path="res://assets/Sprites/jump animation/frame_005.png" id="6_ecepl"]
+[ext_resource type="Texture2D" uid="uid://bjui6fja7w0kl" path="res://assets/Sprites/jump animation/frame_006.png" id="7_u6878"]
+[ext_resource type="Texture2D" uid="uid://cs4rcxxc6bheg" path="res://assets/Sprites/jump animation/frame_007.png" id="8_md3j8"]
+[ext_resource type="Texture2D" uid="uid://cklnryct2ymbt" path="res://assets/Sprites/jump animation/frame_008.png" id="9_qwr2c"]
+[ext_resource type="Texture2D" uid="uid://dxs86ju5hobfg" path="res://assets/Sprites/jump animation/frame_009.png" id="10_ax5n3"]
+[ext_resource type="Texture2D" uid="uid://bgcuv4dwmqe7k" path="res://assets/Sprites/jump animation/frame_010.png" id="11_rwjd8"]
+[ext_resource type="Texture2D" uid="uid://btwgpyc4jhkb8" path="res://assets/Sprites/jump animation/frame_011.png" id="12_biixf"]
+[ext_resource type="Texture2D" uid="uid://c0ouqtggmckr5" path="res://assets/Sprites/jump animation/frame_012.png" id="13_ags02"]
+[ext_resource type="AudioStream" uid="uid://rljhuk85t2of" path="res://assets/Sounds/jumpsound.mp3" id="14_rixan"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i8qyb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ndpsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_r2l2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sw10g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k0lcp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6sta1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ecepl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_u6878")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_md3j8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qwr2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ax5n3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rwjd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_biixf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ags02")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Jump" type="Node2D" unique_id=362543915]
+script = ExtResource("1_r2l2s")
+
+[node name="Animation" type="CanvasLayer" parent="." unique_id=562200660]
+
+[node name="jumpani" type="AnimatedSprite2D" parent="Animation" unique_id=1401497576]
+visible = false
+position = Vector2(640, 360)
+scale = Vector2(1.871, 1.45)
+sprite_frames = SubResource("SpriteFrames_i8qyb")
+
+[node name="jumpsound" type="AudioStreamPlayer2D" parent="." unique_id=1550589175]
+position = Vector2(637, 357)
+stream = ExtResource("14_rixan")
+volume_db = -5.0
+
+[node name="jumptime" type="Timer" parent="." unique_id=1504135800]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="jumptime" to="." method="_on_jumptime_timeout"]

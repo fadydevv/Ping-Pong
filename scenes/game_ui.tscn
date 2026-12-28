@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bbmgt6uhbxy7k"]
 
 [ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://scripts/game_ui.gd" id="1_jdxfw"]
-[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/GrapeSoda.ttf" id="2_4q0nt"]
-[ext_resource type="FontFile" uid="uid://0lfup83pklju" path="res://assets/Pix3l.ttf" id="2_usult"]
+[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/Fonts/GrapeSoda.ttf" id="2_4q0nt"]
+[ext_resource type="FontFile" uid="uid://0lfup83pklju" path="res://assets/Fonts/Pix3l.ttf" id="2_usult"]
 [ext_resource type="PackedScene" uid="uid://dv3isw1lew4s8" path="res://scenes/fire.tscn" id="4_u2dgd"]
 [ext_resource type="PackedScene" uid="uid://cbuosoy5nmbyf" path="res://scenes/health_bar.tscn" id="5_bt76a"]
+[ext_resource type="AudioStream" uid="uid://vpmg3fmnjfyo" path="res://assets/Sounds/ambientcursed.wav" id="20_0dnje"]
 
 [node name="game_ui" type="Control" unique_id=1611902300]
 layout_mode = 3
@@ -97,3 +98,8 @@ offset_left = 810.0
 offset_top = 66.0
 offset_right = 1110.0
 offset_bottom = 86.0
+
+[node name="Cursed" type="Node2D" parent="." unique_id=373017386]
+
+[node name="ambient" type="AudioStreamPlayer2D" parent="Cursed" unique_id=1415096180]
+stream = ExtResource("20_0dnje")

@@ -3,19 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://y4pjiin3b70a" path="res://scenes/fireani.tscn" id="1_52nqi"]
 
 [sub_resource type="GDScript" id="GDScript_52nqi"]
-script/source = "extends Node2D
-
-@onready var danger: Area2D = $Danger
-@onready var hotter: Area2D = $Hotter
-
-
-func _on_danger_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
-
-
-func _on_hotter_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
 size = Vector2(1280, 20)

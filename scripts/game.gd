@@ -23,15 +23,17 @@ var ball_scene = preload("res://scenes/ball.tscn")
 @onready var ball = $TheBall/Ball
 @onready var detc1 = $Enviroment/Detector1_L
 @onready var detc2 = $Enviroment/Detector2_R
-@onready var timer_start = $UI/StartDelay
+@onready var timer_start: Timer = $UI/StartDelay
 @onready var timer_end = $UI/EndDelay
-@onready var score_disp = $UI/Game_UI
+@onready var game_ui = $UI/Game_UI
 @onready var ball_path = $TheBall/BallPath
 @onready var pd1 = $Paddles/Player1
 @onready var pd2 = $Paddles/Player2
 @onready var balloutsound = $TheBall/BallOutSound
 @onready var icecrushed: AudioStreamPlayer2D = $TheBall/Icecrushed
 @onready var bg: MeshInstance2D = $Enviroment/bg
+@onready var cursedbg: TextureRect = $Enviroment/cursedbg
+
 const game_area = Vector2(1280, 720)
 var score := Vector2i.ZERO
 var line_colour = Color.WHITE
@@ -46,6 +48,7 @@ func _ready() -> void:
 	pd2.died.connect(player_died)
 	# sees if it is in the menu
 	if get_viewport() is SubViewport:
+		GameConfig.selected_mode = "Demo"
 		apply_gamemode("Demo", "")
 	else:
 		#applies game mode if it is not in the menu
@@ -64,7 +67,7 @@ func apply_gamemode(mode: String, difficulty: String):
 		pd2.ai_type = difficulty
 		balloutsound.volume_db = 0
 		ball.volume = -5
-		score_disp.visible = true
+		game_ui.visible = true
 		set_process_unhandled_input(true)
 	match mode:
 		"Classic":
@@ -73,14 +76,14 @@ func apply_gamemode(mode: String, difficulty: String):
 			pd1.frost()
 			pd2.frost()
 			ball.frost()
-			score_disp.frost()
+			game_ui.frost()
 			bg.modulate = Color("#103f61")
 			line_colour = Color("#b4d2ee")
 		"Fire":
 			multiball = true
 			pd1.fire()
 			pd2.fire()
-			score_disp.fire()
+			game_ui.fire()
 			bg.modulate = Color("70101dff")
 			line_colour = Color("ff7466ff")
 			# so that the game doesnt end because of the ball getting out
@@ -89,14 +92,20 @@ func apply_gamemode(mode: String, difficulty: String):
 			pd1.is_ai = false
 			pd2.is_ai = false
 		"Cursed":
-			pass
+			pd1.cursed()
+			pd2.cursed()
+			ball.cursed()
+			game_ui.cursed()
+			cursedbg.visible = true
+			bg.visible = false
+			line_colour = Color("ff0000ff")
 		"Demo":
 			pd1.is_ai = true
 			pd2.is_ai = true
 			# since easy and hard are technically 2 diff. ai's
 			pd1.ai_type = "Easy"
 			pd2.ai_type = "Hard"
-			score_disp.visible = false
+			game_ui.visible = false
 			balloutsound.volume_db = -80
 			ball.volume = -80
 			set_process_unhandled_input(false)
@@ -124,10 +133,10 @@ func reset_game():
 	# to tell the reset_round to reset the health
 	is_game_reset = true
 	# gets health bar whenever the game is reseted
-	pd1.healthbar = score_disp.get_node("PlayerBar")
-	pd2.healthbar = score_disp.get_node("EnemyBar")
+	pd1.healthbar = game_ui.get_node("PlayerBar")
+	pd2.healthbar = game_ui.get_node("EnemyBar")
 	score = Vector2i.ZERO
-	score_disp.reset_score()
+	game_ui.reset_score()
 	# resets the player's position when they are
 	if multiball:
 		pd1.reset_pos()
@@ -157,12 +166,13 @@ func detect_ballout(detector_type):
 		score.y += 1
 	elif detector_type == 2: #left scored
 		score.x += 1
+		
 	if gamemode != "Fire":
 		if gamemode == "Frosty":
 			icecrushed.play()
 		else:
 			balloutsound.play()
-	score_disp.set_score(score)
+	game_ui.set_score(score)
 	ball_path.clear_points()
 	if multiball == false:
 		score_check()
@@ -170,13 +180,15 @@ func detect_ballout(detector_type):
 		spawn_ball()
 	
 func score_check():
+	final_score = 1 if gamemode == "Cursed" else final_score
 	if score.x >= final_score or score.y >= final_score:
 		if multiball:
 			stop_multiball()
-		score_disp.display_msg(score)
+		game_ui.display_msg(score)
 		timer_end.start()
 		await timer_end.timeout
-		reset_game()
+		if gamemode != "Cursed":
+			reset_game()
 		return
 	reset_round()
 

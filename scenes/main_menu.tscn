@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c13fo4isvts7j"]
 
 [ext_resource type="Script" uid="uid://c31w8ycrjism" path="res://scripts/main_menu.gd" id="1_bqqt6"]
-[ext_resource type="FontFile" uid="uid://0lfup83pklju" path="res://assets/Pix3l.ttf" id="1_ekxnf"]
-[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/GrapeSoda.ttf" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://0lfup83pklju" path="res://assets/Fonts/Pix3l.ttf" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/Fonts/GrapeSoda.ttf" id="1_l6cm7"]
 [ext_resource type="PackedScene" uid="uid://dluu21bvu3u0t" path="res://scenes/main.tscn" id="2_wu84c"]
+[ext_resource type="AudioStream" uid="uid://bwn7b5fh2nl1a" path="res://assets/Sounds/click.wav" id="5_rtw2f"]
+[ext_resource type="AudioStream" uid="uid://h2actbgnyrsj" path="res://assets/Sounds/pop.wav" id="6_oa1go"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
 bg_color = Color(1, 1, 1, 0.2901961)
@@ -136,6 +138,16 @@ theme_override_constants/shadow_offset_y = 5
 theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_font_sizes/font_size = 150
 text = "Ping Pong"
+
+[node name="SoundsUI" type="Node2D" parent="." unique_id=1337291637]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="SoundsUI" unique_id=1447209672]
+stream = ExtResource("5_rtw2f")
+volume_db = 10.0
+
+[node name="Pop" type="AudioStreamPlayer2D" parent="SoundsUI" unique_id=2125534116]
+stream = ExtResource("6_oa1go")
+volume_db = 10.0
 
 [connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/options" to="." method="_on_options_pressed"]

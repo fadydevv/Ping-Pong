@@ -17,6 +17,8 @@ config/features=PackedStringArray("4.7", "Mobile")
 [autoload]
 
 GameConfig="*uid://dit7kk72auil2"
+Backgroundmusic="*uid://c4wtd7e76vijp"
+Jump="*uid://bh4d56vd47sgt"
 
 [display]
 

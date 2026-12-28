@@ -7,7 +7,12 @@ var endt := randi_range(2, 6)
 
 func _process(delta: float) -> void:
 	t += delta * 2.5
-	label.text = "Loading" + ".".repeat(int(t) % 4)
+	if GameConfig.selected_mode != "Cursed":
+		label.text = "Loading" + ".".repeat(int(t) % 4)
+	else:
+		label.text = "You shouldn't be here..."
+		label.add_theme_font_size_override("font_size", 100)
+		label.add_theme_color_override("font_color", Color.RED)
 	
 	# randomises the loading time
 	if int(t) == endt:

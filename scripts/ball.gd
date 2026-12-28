@@ -7,6 +7,7 @@ class_name Ball
 @onready var coll_shape = $CollisionShape2D
 @onready var frostyball: TextureRect = $Themes/frostyball
 @onready var fireball: TextureRect = $Themes/fireball
+@onready var cursedball: TextureRect = $Themes/cursedball
 @onready var main_ball: MeshInstance2D = $main_ball
 @onready var fire_ani: AnimatedSprite2D = $Themes/fire
 @onready var beep1: AudioStreamPlayer2D = $Sounds/Beep1
@@ -16,6 +17,7 @@ class_name Ball
 @onready var ice_break_3: AudioStreamPlayer2D = $Sounds/IceBreak3
 @onready var ice_break_5: AudioStreamPlayer2D = $Sounds/IceBreak5
 @onready var ice_break_6: AudioStreamPlayer2D = $Sounds/IceBreak6
+@onready var scream: AudioStreamPlayer2D = $Sounds/Scream
 
 signal bounced
 const start_speed := 500.0
@@ -57,7 +59,11 @@ func fire():
 	fire_ani.visible = true
 	fireball.visible = true
 	main_ball.visible = false
-
+	
+func cursed():
+	cursedball.visible = true
+	main_ball.visible = false
+	
 func bounce_paddle(paddle_y, paddle_height):
 	# outputs a value between -1 and 1 where -1 is the top of the paddle
 	var newdir_y = (global_position.y - paddle_y) / (paddle_height/2)
@@ -96,5 +102,8 @@ func play_randbeep():
 	else:
 		beep = [beep1, beep2].pick_random()
 		beep.volume_db = volume
-	beep.pitch_scale = snappedf(randf_range(pitch_range.x, pitch_range.y), 0.2)
+	if GameConfig.selected_mode != "Cursed":
+		beep.pitch_scale = snappedf(randf_range(pitch_range.x, pitch_range.y), 0.2)
+	else:
+		beep.pitch_scale = snappedf(randf_range(0.4, 0.6), 0.1)
 	beep.play()

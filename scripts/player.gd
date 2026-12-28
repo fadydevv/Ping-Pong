@@ -26,6 +26,7 @@ var is_ai = false
 @onready var coll_shape : CollisionShape2D = $Shape_collision
 @onready var frostypic: TextureRect = $Themes/frostypic
 @onready var firepic: TextureRect = $Themes/firepic
+@onready var cursedpic: TextureRect = $Themes/cursedpic
 @onready var main_shape: MeshInstance2D = $Shape
 @onready var hitbox: Area2D = $Area2D
 @onready var hurt_sound: AudioStreamPlayer2D = $HurtSound
@@ -72,6 +73,10 @@ func fire():
 	main_shape.visible = false
 	fire_mode = true
 	burn_wait = 0.0
+
+func cursed():
+	cursedpic.visible = true
+	main_shape.visible = false
 	
 func reset_health():
 	is_dead = false

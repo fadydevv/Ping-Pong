@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c4wtd7e76vijp"]
+
+[ext_resource type="AudioStream" uid="uid://hykxf8cgg0lr" path="res://assets/Sounds/GreenSalon.ogg" id="1_dd3px"]
+[ext_resource type="Script" uid="uid://07fd7vh5rkg2" path="res://scripts/backgroundmusic.gd" id="2_56bth"]
+
+[node name="backgroundmusic" type="AudioStreamPlayer2D" unique_id=632830436]
+stream = ExtResource("1_dd3px")
+script = ExtResource("2_56bth")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

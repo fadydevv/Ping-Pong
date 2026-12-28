@@ -1,0 +1,1097 @@
+[gd_scene format=3 uid="uid://bjlucw5geefbw"]
+
+[ext_resource type="PackedScene" uid="uid://dluu21bvu3u0t" path="res://scenes/main.tscn" id="1_iu4mn"]
+[ext_resource type="Script" uid="uid://c2rh50lei8753" path="res://scenes/game_modes.gd" id="1_kpnk7"]
+[ext_resource type="Texture2D" uid="uid://bhqdotmcmpp4l" path="res://assets/Sprites/jollibee.png" id="2_c26hj"]
+[ext_resource type="FontFile" uid="uid://2fo434k34aw8" path="res://assets/Fonts/GrapeSoda.ttf" id="2_npkey"]
+[ext_resource type="Texture2D" uid="uid://ci5bgkpck37p2" path="res://assets/UI/railtracks.png" id="2_ulmhp"]
+[ext_resource type="FontFile" uid="uid://0lfup83pklju" path="res://assets/Fonts/Pix3l.ttf" id="3_4trp1"]
+[ext_resource type="Script" uid="uid://bd7sgd221xj0h" path="res://scripts/mode_card.gd" id="4_c26hj"]
+[ext_resource type="Texture2D" uid="uid://ddaftfnwsxxka" path="res://assets/UI/Classic.png" id="4_ulmhp"]
+[ext_resource type="Texture2D" uid="uid://bgsdp8asdy4n5" path="res://assets/UI/Frost.png" id="9_bgeub"]
+[ext_resource type="Texture2D" uid="uid://cle8qqj4kq6fc" path="res://assets/UI/normal_arrow.png" id="9_fr5uy"]
+[ext_resource type="PackedScene" uid="uid://bh4d56vd47sgt" path="res://scenes/jump.tscn" id="9_v2rep"]
+[ext_resource type="Texture2D" uid="uid://bqf5fav23ue7y" path="res://assets/UI/pressed_arrow.png" id="10_bgeub"]
+[ext_resource type="Texture2D" uid="uid://4mm0tss8dsdv" path="res://assets/UI/Fire.png" id="10_ykv7j"]
+[ext_resource type="Texture2D" uid="uid://ccekf83x72igy" path="res://assets/UI/hover_arrow.png" id="11_ykv7j"]
+[ext_resource type="AudioStream" uid="uid://bwn7b5fh2nl1a" path="res://assets/Sounds/click.wav" id="22_bx13v"]
+[ext_resource type="AudioStream" uid="uid://h2actbgnyrsj" path="res://assets/Sounds/pop.wav" id="23_bx13v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tngyl"]
+bg_color = Color(1, 1, 1, 0.2901961)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c26hj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dtglo"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wt34f"]
+texture = ExtResource("2_c26hj")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykv7j"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c26hj"]
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0.186459, 0.18645906, 0.18645886, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.36862746)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pc63k"]
+bg_color = Color(0.5641601, 0.56416, 0.56416, 1)
+border_color = Color(0.186459, 0.18645906, 0.18645886, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.36862746)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t3tje"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0asm"]
+bg_color = Color(0.01191511, 0.08991548, 0.15496832, 0.6156863)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fr5uy"]
+atlas = ExtResource("9_bgeub")
+region = Rect2(70, 41, 1655, 704)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4va6o"]
+bg_color = Color(0.7058824, 0.8235294, 0.93333334, 1)
+border_color = Color(0.186459, 0.18645906, 0.18645886, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.36862746)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3kawi"]
+bg_color = Color(0.22946534, 0.016554845, 0.043277174, 0.6156863)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djwj0"]
+atlas = ExtResource("10_ykv7j")
+region = Rect2(0, 0, 1661, 935)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hfvww"]
+bg_color = Color(1, 0.45490196, 0.4, 1)
+border_color = Color(0.186459, 0.18645906, 0.18645886, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.36862746)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1w0o2"]
+bg_color = Color(1, 0.45490196, 0.4, 1)
+border_color = Color(0.186459, 0.18645906, 0.18645886, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.36862746)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3q54a"]
+bg_color = Color(0.6136515, 0.2259194, 0.19360837, 1)
+border_color = Color(0.186459, 0.18645906, 0.18645886, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.36862746)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npkey"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fr5uy"]
+texture = ExtResource("9_fr5uy")
+region_rect = Rect2(16, 16, 96, 144)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bgeub"]
+texture = ExtResource("10_bgeub")
+region_rect = Rect2(0, 0, 128, 176)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ykv7j"]
+texture = ExtResource("11_ykv7j")
+
+[node name="game_modes" type="Control" unique_id=215375515]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kpnk7")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1972894438]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1818976499]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="Game" parent="SubViewportContainer/SubViewport" unique_id=1964446925 instance=ExtResource("1_iu4mn")]
+gamemode = ""
+
+[node name="Panel" type="Panel" parent="." unique_id=555983834]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tngyl")
+
+[node name="SecretGamemode" type="Control" parent="." unique_id=1852647463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rails" type="Control" parent="SecretGamemode" unique_id=188826538]
+modulate = Color(1, 1, 1, 0.0627451)
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BottomRails" type="Control" parent="SecretGamemode/Rails" unique_id=852355023]
+anchors_preset = 0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 50.0
+
+[node name="TextureRect" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=574478323]
+layout_mode = 0
+offset_top = 673.0
+offset_right = 127.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1635056748]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 673.0
+offset_right = 250.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=404335358]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 673.0
+offset_right = 363.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1869149966]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 673.0
+offset_right = 486.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1427477065]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 673.0
+offset_right = 599.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect6" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1753270623]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 673.0
+offset_right = 722.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect7" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1631876837]
+layout_mode = 0
+offset_left = 708.0
+offset_top = 673.0
+offset_right = 835.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect8" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=541779204]
+layout_mode = 0
+offset_left = 831.0
+offset_top = 673.0
+offset_right = 958.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect9" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=749209901]
+layout_mode = 0
+offset_left = 934.0
+offset_top = 673.0
+offset_right = 1061.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect10" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1412881534]
+layout_mode = 0
+offset_left = 1057.0
+offset_top = 673.0
+offset_right = 1184.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect11" type="TextureRect" parent="SecretGamemode/Rails/BottomRails" unique_id=1711572562]
+layout_mode = 0
+offset_left = 1170.0
+offset_top = 673.0
+offset_right = 1297.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TopRails" type="Control" parent="SecretGamemode/Rails" unique_id=2103254205]
+anchors_preset = 0
+offset_left = 1960.0
+offset_top = -170.0
+offset_right = 2000.0
+offset_bottom = -130.0
+rotation = 1.5707964
+
+[node name="TextureRect2" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=2005503199]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 673.0
+offset_right = 250.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=544374579]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 673.0
+offset_right = 363.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=289974757]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 673.0
+offset_right = 486.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=451868646]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 673.0
+offset_right = 599.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect6" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=1225216201]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 673.0
+offset_right = 722.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect7" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=1975854725]
+layout_mode = 0
+offset_left = 708.0
+offset_top = 673.0
+offset_right = 835.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="TextureRect8" type="TextureRect" parent="SecretGamemode/Rails/TopRails" unique_id=2024389472]
+layout_mode = 0
+offset_left = 831.0
+offset_top = 673.0
+offset_right = 958.0
+offset_bottom = 713.0
+texture = ExtResource("2_ulmhp")
+stretch_mode = 3
+
+[node name="Button" type="Button" parent="SecretGamemode" unique_id=1389427130]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -22.0
+offset_top = -24.0
+offset_right = -5.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c26hj")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_dtglo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wt34f")
+
+[node name="Label" type="Label" parent="." unique_id=1221935337]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -201.0
+offset_top = 17.0
+offset_right = 194.0
+offset_bottom = 97.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_npkey")
+theme_override_font_sizes/font_size = 80
+text = "Game Modes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1706501062]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 203.0
+offset_top = 114.0
+offset_right = 776.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer" unique_id=1323248132 groups=["gamecards"]]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Classic" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=1072548642]
+custom_minimum_size = Vector2(425, 550)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ykv7j")
+script = ExtResource("4_c26hj")
+mode = "Classic"
+
+[node name="Contents" type="Control" parent="ScrollContainer/HBoxContainer/Classic" unique_id=1213762173]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -264.0
+offset_right = 165.25
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=1417151652]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.25
+offset_right = 165.25
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 60
+text = "Classic"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Image" type="TextureRect" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=1132308904]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -177.0
+offset_right = 165.25
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_ulmhp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Discription" type="Label" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=1676868847]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -1.0
+offset_right = 165.25
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 30
+text = "The good old ping pong we know and love"
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=804806962]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Difficulty:"
+
+[node name="DifficultyIndicator" type="Label" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=1780022466]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.6745098, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Easy"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=2025401966]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.125
+offset_top = 130.0
+offset_right = 129.125
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 2.0
+tick_count = 3
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="Play" type="Button" parent="ScrollContainer/HBoxContainer/Classic/Contents" unique_id=407140557]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = 174.0
+offset_right = 153.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+focus_mode = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_c26hj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c26hj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pc63k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t3tje")
+text = "Play!"
+
+[node name="Frosty" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=645191282]
+custom_minimum_size = Vector2(425, 550)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c0asm")
+script = ExtResource("4_c26hj")
+mode = "Frosty"
+
+[node name="Contents" type="Control" parent="ScrollContainer/HBoxContainer/Frosty" unique_id=1795008133]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -264.0
+offset_right = 165.25
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=883935714]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.25
+offset_right = 165.25
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7058824, 0.8235294, 0.93333334, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 60
+text = "Frosty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Image" type="TextureRect" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=1632897722]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -177.0
+offset_right = 165.25
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_fr5uy")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Discription" type="Label" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=60177448]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -1.0
+offset_right = 165.25
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7058824, 0.8235294, 0.93333334, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 30
+text = "Be careful everything is slippery!"
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=356569493]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7058824, 0.8235294, 0.93333334, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Difficulty:"
+
+[node name="DifficultyIndicator" type="Label" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=1151422594]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.6745098, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Easy"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=1690464991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.125
+offset_top = 130.0
+offset_right = 129.125
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 2.0
+tick_count = 3
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="Play" type="Button" parent="ScrollContainer/HBoxContainer/Frosty/Contents" unique_id=5558866]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = 174.0
+offset_right = 153.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+focus_mode = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_4va6o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c26hj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pc63k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t3tje")
+text = "Play!"
+
+[node name="Fire" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=452339566]
+custom_minimum_size = Vector2(425, 550)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3kawi")
+script = ExtResource("4_c26hj")
+mode = "Fire"
+
+[node name="Contents" type="Control" parent="ScrollContainer/HBoxContainer/Fire" unique_id=242896607]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -264.0
+offset_right = 165.25
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=407925419]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.25
+offset_right = 165.25
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.45490196, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 60
+text = "Fire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Image" type="TextureRect" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=1029469725]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -177.0
+offset_right = 165.25
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_djwj0")
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=1796628719]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -1.0
+offset_right = 165.25
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.45490196, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 30
+text = "Don't touch the walls or balls"
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=1582553593]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.45490196, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Difficulty:"
+
+[node name="DifficultyIndicator" type="Label" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=176939689]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.6745098, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Easy"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=1301854464]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.125
+offset_top = 130.0
+offset_right = 129.125
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 2.0
+tick_count = 3
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="Play" type="Button" parent="ScrollContainer/HBoxContainer/Fire/Contents" unique_id=2074800651]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = 174.0
+offset_right = 153.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+focus_mode = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_hfvww")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1w0o2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3q54a")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t3tje")
+text = "Play!"
+
+[node name="Friend" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=320459941]
+custom_minimum_size = Vector2(425, 550)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_npkey")
+script = ExtResource("4_c26hj")
+mode = "Friend"
+
+[node name="Contents" type="Control" parent="ScrollContainer/HBoxContainer/Friend" unique_id=2113940333]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -264.0
+offset_right = 165.25
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=1477231052]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.25
+offset_right = 165.25
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 60
+text = "2 player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Image" type="TextureRect" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=1225237873]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = -177.0
+offset_right = 165.25
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_ulmhp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Discription" type="Label" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=249415228]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.5
+offset_top = -12.0
+offset_right = 168.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 30
+text = "Go play classic, we know you have nobody to play this with"
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=955668760]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Difficulty:"
+
+[node name="DifficultyIndicator" type="Label" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=594070418]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.25
+offset_top = 69.0
+offset_right = 165.25
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.6745098, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 40
+text = "Easy"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=185091399]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.125
+offset_top = 130.0
+offset_right = 129.125
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 2.0
+tick_count = 3
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="Play" type="Button" parent="ScrollContainer/HBoxContainer/Friend/Contents" unique_id=104224866]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = 174.0
+offset_right = 153.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+focus_mode = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_4trp1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_c26hj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c26hj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pc63k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t3tje")
+text = "Play!"
+
+[node name="Buttons" type="Control" parent="." unique_id=404039551]
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.0
+offset_top = 114.0
+offset_right = -81.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="Right" type="Button" parent="Buttons" unique_id=478577248]
+custom_minimum_size = Vector2(55, 85)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -42.5
+offset_bottom = 42.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_fr5uy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bgeub")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ykv7j")
+
+[node name="Left" type="Button" parent="Buttons" unique_id=1260786990]
+custom_minimum_size = Vector2(55, 85)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -42.5
+offset_right = 55.0
+offset_bottom = 42.5
+grow_vertical = 2
+scale = Vector2(-1, 1)
+pivot_offset = Vector2(27, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_fr5uy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bgeub")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ykv7j")
+
+[node name="Jump" parent="." unique_id=362543915 instance=ExtResource("9_v2rep")]
+
+[node name="SoundsUI" type="Node2D" parent="." unique_id=1381340458]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="SoundsUI" unique_id=760395224]
+stream = ExtResource("22_bx13v")
+volume_db = 10.0
+
+[node name="Pop" type="AudioStreamPlayer2D" parent="SoundsUI" unique_id=188488996]
+stream = ExtResource("23_bx13v")
+volume_db = 10.0
+
+[connection signal="pressed" from="SecretGamemode/Button" to="ScrollContainer/HBoxContainer/Classic" method="_on_button_pressed"]
+[connection signal="mouse_entered" from="ScrollContainer/HBoxContainer/Classic/Contents/Play" to="ScrollContainer/HBoxContainer/Classic" method="_on_play_mouse_entered"]
+[connection signal="pressed" from="ScrollContainer/HBoxContainer/Classic/Contents/Play" to="ScrollContainer/HBoxContainer/Classic" method="_on_play_pressed"]
+[connection signal="mouse_entered" from="ScrollContainer/HBoxContainer/Frosty/Contents/Play" to="ScrollContainer/HBoxContainer/Classic" method="_on_play_mouse_entered"]
+[connection signal="pressed" from="ScrollContainer/HBoxContainer/Frosty/Contents/Play" to="ScrollContainer/HBoxContainer/Frosty" method="_on_play_pressed"]
+[connection signal="mouse_entered" from="ScrollContainer/HBoxContainer/Fire/Contents/Play" to="ScrollContainer/HBoxContainer/Classic" method="_on_play_mouse_entered"]
+[connection signal="pressed" from="ScrollContainer/HBoxContainer/Fire/Contents/Play" to="ScrollContainer/HBoxContainer/Fire" method="_on_play_pressed"]
+[connection signal="mouse_entered" from="ScrollContainer/HBoxContainer/Friend/Contents/Play" to="ScrollContainer/HBoxContainer/Classic" method="_on_play_mouse_entered"]
+[connection signal="pressed" from="ScrollContainer/HBoxContainer/Friend/Contents/Play" to="ScrollContainer/HBoxContainer/Friend" method="_on_play_pressed"]
