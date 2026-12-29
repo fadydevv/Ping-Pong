@@ -51,9 +51,9 @@ func get_aierror():
 	# fire mode has its own error since their movement should be bigger
 	if fire_mode:
 			if ai_type == "Medium":
-				return 220.0
+				return 100.0
 			elif ai_type == "Hard":
-				return 120.0
+				return 70.0
 			return 0.0
 	if ai_type == "Medium":
 		return 160.0
