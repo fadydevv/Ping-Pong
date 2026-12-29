@@ -70,6 +70,7 @@ Both AIs use `danger` array to avoid the fireballs
 2. calculates the time before collision through this equation (time = distance/speed):
 
 $$\mathbf{t} = \frac{\mathbf{s_x}}{\mathbf{d} \cdot v} + t_{delay}$$
+
 where:
 - $\mathbf{s_x}$ is horizontal displacement between paddle & ball
 - $\mathbf{d}$ is `movedir` of the ball
